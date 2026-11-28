@@ -1,0 +1,586 @@
+=== Q1 GET existing snippet: SELECT ... WHERE paste_key = $1 AND expires_at > now() ===
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Append  (cost=0.00..84.13 rows=37 width=666) (actual time=0.397..2.940 rows=1 loops=1)
+   Buffers: shared hit=37 read=33 written=32
+   I/O Timings: shared read=2.190 write=0.164
+   Subplans Removed: 3
+   ->  Index Scan using snippets_20261126_pkey on snippets_20261126 snippets_1  (cost=0.43..2.65 rows=1 width=731) (actual time=0.396..0.397 rows=1 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=3 written=3
+         I/O Timings: shared read=0.330 write=0.024
+   ->  Index Scan using snippets_20261127_pkey on snippets_20261127 snippets_2  (cost=0.42..2.64 rows=1 width=737) (actual time=0.236..0.236 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.182 write=0.005
+   ->  Index Scan using snippets_20261128_pkey on snippets_20261128 snippets_3  (cost=0.42..2.64 rows=1 width=736) (actual time=0.153..0.153 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.094 write=0.014
+   ->  Index Scan using snippets_20261129_pkey on snippets_20261129 snippets_4  (cost=0.42..2.64 rows=1 width=736) (actual time=0.089..0.090 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.057 write=0.007
+   ->  Index Scan using snippets_20261130_pkey on snippets_20261130 snippets_5  (cost=0.42..2.64 rows=1 width=733) (actual time=0.080..0.081 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.060 write=0.006
+   ->  Index Scan using snippets_20261201_pkey on snippets_20261201 snippets_6  (cost=0.42..2.64 rows=1 width=732) (actual time=0.077..0.077 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.051 write=0.006
+   ->  Index Scan using snippets_20261202_pkey on snippets_20261202 snippets_7  (cost=0.42..2.64 rows=1 width=738) (actual time=0.041..0.042 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.004 write=0.006
+   ->  Index Scan using snippets_20261203_pkey on snippets_20261203 snippets_8  (cost=0.29..2.51 rows=1 width=731) (actual time=0.069..0.069 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.053 write=0.004
+   ->  Index Scan using snippets_20261204_pkey on snippets_20261204 snippets_9  (cost=0.29..2.51 rows=1 width=736) (actual time=0.071..0.072 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.050 write=0.006
+   ->  Index Scan using snippets_20261205_pkey on snippets_20261205 snippets_10  (cost=0.29..2.51 rows=1 width=737) (actual time=0.072..0.073 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.005
+   ->  Index Scan using snippets_20261206_pkey on snippets_20261206 snippets_11  (cost=0.29..2.51 rows=1 width=740) (actual time=0.071..0.071 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.005
+   ->  Index Scan using snippets_20261207_pkey on snippets_20261207 snippets_12  (cost=0.29..2.51 rows=1 width=739) (actual time=0.068..0.069 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.046 write=0.006
+   ->  Index Scan using snippets_20261208_pkey on snippets_20261208 snippets_13  (cost=0.29..2.51 rows=1 width=725) (actual time=0.191..0.191 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.168 write=0.005
+   ->  Index Scan using snippets_20261209_pkey on snippets_20261209 snippets_14  (cost=0.29..2.51 rows=1 width=743) (actual time=0.127..0.127 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.109 write=0.004
+   ->  Index Scan using snippets_20261210_pkey on snippets_20261210 snippets_15  (cost=0.29..2.51 rows=1 width=733) (actual time=0.070..0.070 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.006
+   ->  Index Scan using snippets_20261211_pkey on snippets_20261211 snippets_16  (cost=0.29..2.51 rows=1 width=741) (actual time=0.062..0.062 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.004
+   ->  Index Scan using snippets_20261212_pkey on snippets_20261212 snippets_17  (cost=0.29..2.51 rows=1 width=733) (actual time=0.070..0.070 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.053 write=0.004
+   ->  Index Scan using snippets_20261213_pkey on snippets_20261213 snippets_18  (cost=0.29..2.51 rows=1 width=732) (actual time=0.057..0.057 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1
+         I/O Timings: shared read=0.046
+   ->  Index Scan using snippets_20261214_pkey on snippets_20261214 snippets_19  (cost=0.29..2.51 rows=1 width=728) (actual time=0.126..0.126 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.109 write=0.004
+   ->  Index Scan using snippets_20261215_pkey on snippets_20261215 snippets_20  (cost=0.29..2.51 rows=1 width=739) (actual time=0.059..0.060 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.046 write=0.004
+   ->  Index Scan using snippets_20261216_pkey on snippets_20261216 snippets_21  (cost=0.29..2.51 rows=1 width=734) (actual time=0.066..0.067 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.004
+   ->  Index Scan using snippets_20261217_pkey on snippets_20261217 snippets_22  (cost=0.29..2.51 rows=1 width=729) (actual time=0.064..0.064 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.004
+   ->  Index Scan using snippets_20261218_pkey on snippets_20261218 snippets_23  (cost=0.29..2.51 rows=1 width=739) (actual time=0.061..0.062 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.044 write=0.005
+   ->  Index Scan using snippets_20261219_pkey on snippets_20261219 snippets_24  (cost=0.29..2.51 rows=1 width=741) (actual time=0.061..0.061 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.046 write=0.005
+   ->  Index Scan using snippets_20261220_pkey on snippets_20261220 snippets_25  (cost=0.29..2.51 rows=1 width=730) (actual time=0.058..0.058 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.043 write=0.004
+   ->  Index Scan using snippets_20261221_pkey on snippets_20261221 snippets_26  (cost=0.29..2.51 rows=1 width=735) (actual time=0.088..0.088 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.069 write=0.005
+   ->  Index Scan using snippets_20261222_pkey on snippets_20261222 snippets_27  (cost=0.29..2.51 rows=1 width=739) (actual time=0.072..0.073 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.057 write=0.004
+   ->  Index Scan using snippets_20261223_pkey on snippets_20261223 snippets_28  (cost=0.29..2.51 rows=1 width=743) (actual time=0.062..0.062 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.003
+   ->  Index Scan using snippets_20261224_pkey on snippets_20261224 snippets_29  (cost=0.29..2.51 rows=1 width=743) (actual time=0.059..0.059 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.002
+   ->  Index Scan using snippets_20261225_pkey on snippets_20261225 snippets_30  (cost=0.29..2.51 rows=1 width=732) (actual time=0.063..0.063 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.046 write=0.004
+   ->  Index Scan using snippets_20261226_pkey on snippets_20261226 snippets_31  (cost=0.28..2.50 rows=1 width=759) (actual time=0.057..0.057 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.043 write=0.002
+   ->  Seq Scan on snippets_20261227 snippets_32  (cost=0.00..0.00 rows=1 width=82) (actual time=0.004..0.004 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+   ->  Seq Scan on snippets_20261228 snippets_33  (cost=0.00..0.00 rows=1 width=82) (actual time=0.005..0.005 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+   ->  Seq Scan on snippets_20261229 snippets_34  (cost=0.00..0.00 rows=1 width=82) (actual time=0.003..0.003 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'rReClncs'::text) AND (expires_at > now()))
+ Planning:
+   Buffers: shared hit=1749 read=160 written=159
+   I/O Timings: shared read=4.144 write=0.740
+ Planning Time: 10.971 ms
+ Execution Time: 3.339 ms
+(139 rows)
+
+=== Q2 GET missing key (404) ===
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Append  (cost=0.00..84.13 rows=37 width=666) (actual time=3.094..3.101 rows=0 loops=1)
+   Buffers: shared hit=37 read=32 written=32
+   I/O Timings: shared read=2.681 write=0.154
+   Subplans Removed: 3
+   ->  Index Scan using snippets_20261126_pkey on snippets_20261126 snippets_1  (cost=0.43..2.65 rows=1 width=731) (actual time=0.247..0.247 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=2 written=2
+         I/O Timings: shared read=0.214 write=0.017
+   ->  Index Scan using snippets_20261127_pkey on snippets_20261127 snippets_2  (cost=0.42..2.64 rows=1 width=737) (actual time=0.086..0.086 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.072 write=0.004
+   ->  Index Scan using snippets_20261128_pkey on snippets_20261128 snippets_3  (cost=0.42..2.64 rows=1 width=736) (actual time=0.064..0.064 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.053 write=0.003
+   ->  Index Scan using snippets_20261129_pkey on snippets_20261129 snippets_4  (cost=0.42..2.64 rows=1 width=736) (actual time=0.094..0.094 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.078 write=0.005
+   ->  Index Scan using snippets_20261130_pkey on snippets_20261130 snippets_5  (cost=0.42..2.64 rows=1 width=733) (actual time=0.059..0.059 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.046 write=0.006
+   ->  Index Scan using snippets_20261201_pkey on snippets_20261201 snippets_6  (cost=0.42..2.64 rows=1 width=732) (actual time=0.246..0.246 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.234 write=0.003
+   ->  Index Scan using snippets_20261202_pkey on snippets_20261202 snippets_7  (cost=0.42..2.64 rows=1 width=738) (actual time=0.071..0.071 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.058 write=0.005
+   ->  Index Scan using snippets_20261203_pkey on snippets_20261203 snippets_8  (cost=0.29..2.51 rows=1 width=731) (actual time=0.067..0.067 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.048 write=0.013
+   ->  Index Scan using snippets_20261204_pkey on snippets_20261204 snippets_9  (cost=0.29..2.51 rows=1 width=736) (actual time=0.058..0.058 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.048 write=0.004
+   ->  Index Scan using snippets_20261205_pkey on snippets_20261205 snippets_10  (cost=0.29..2.51 rows=1 width=737) (actual time=0.323..0.323 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.314 write=0.002
+   ->  Index Scan using snippets_20261206_pkey on snippets_20261206 snippets_11  (cost=0.29..2.51 rows=1 width=740) (actual time=0.059..0.059 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.003
+   ->  Index Scan using snippets_20261207_pkey on snippets_20261207 snippets_12  (cost=0.29..2.51 rows=1 width=739) (actual time=0.054..0.055 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.044 write=0.004
+   ->  Index Scan using snippets_20261208_pkey on snippets_20261208 snippets_13  (cost=0.29..2.51 rows=1 width=725) (actual time=0.060..0.060 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.044 write=0.010
+   ->  Index Scan using snippets_20261209_pkey on snippets_20261209 snippets_14  (cost=0.29..2.51 rows=1 width=743) (actual time=0.056..0.056 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.045 write=0.006
+   ->  Index Scan using snippets_20261210_pkey on snippets_20261210 snippets_15  (cost=0.29..2.51 rows=1 width=733) (actual time=0.060..0.060 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.048 write=0.004
+   ->  Index Scan using snippets_20261211_pkey on snippets_20261211 snippets_16  (cost=0.29..2.51 rows=1 width=741) (actual time=0.058..0.058 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.003
+   ->  Index Scan using snippets_20261212_pkey on snippets_20261212 snippets_17  (cost=0.29..2.51 rows=1 width=733) (actual time=0.016..0.016 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.003 write=0.005
+   ->  Index Scan using snippets_20261213_pkey on snippets_20261213 snippets_18  (cost=0.29..2.51 rows=1 width=732) (actual time=0.162..0.162 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.153 write=0.003
+   ->  Index Scan using snippets_20261214_pkey on snippets_20261214 snippets_19  (cost=0.29..2.51 rows=1 width=728) (actual time=0.070..0.070 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.055 write=0.006
+   ->  Index Scan using snippets_20261215_pkey on snippets_20261215 snippets_20  (cost=0.29..2.51 rows=1 width=739) (actual time=0.061..0.061 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.048 write=0.004
+   ->  Index Scan using snippets_20261216_pkey on snippets_20261216 snippets_21  (cost=0.29..2.51 rows=1 width=734) (actual time=0.055..0.056 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.045 write=0.004
+   ->  Index Scan using snippets_20261217_pkey on snippets_20261217 snippets_22  (cost=0.29..2.51 rows=1 width=729) (actual time=0.082..0.082 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.072 write=0.004
+   ->  Index Scan using snippets_20261218_pkey on snippets_20261218 snippets_23  (cost=0.29..2.51 rows=1 width=739) (actual time=0.060..0.060 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.045 write=0.003
+   ->  Index Scan using snippets_20261219_pkey on snippets_20261219 snippets_24  (cost=0.29..2.51 rows=1 width=741) (actual time=0.082..0.083 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.073 write=0.004
+   ->  Index Scan using snippets_20261220_pkey on snippets_20261220 snippets_25  (cost=0.29..2.51 rows=1 width=730) (actual time=0.101..0.101 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.088 write=0.007
+   ->  Index Scan using snippets_20261221_pkey on snippets_20261221 snippets_26  (cost=0.29..2.51 rows=1 width=735) (actual time=0.153..0.153 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.144 write=0.003
+   ->  Index Scan using snippets_20261222_pkey on snippets_20261222 snippets_27  (cost=0.29..2.51 rows=1 width=739) (actual time=0.164..0.164 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.152 write=0.004
+   ->  Index Scan using snippets_20261223_pkey on snippets_20261223 snippets_28  (cost=0.29..2.51 rows=1 width=743) (actual time=0.208..0.208 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.196 write=0.005
+   ->  Index Scan using snippets_20261224_pkey on snippets_20261224 snippets_29  (cost=0.29..2.51 rows=1 width=743) (actual time=0.055..0.055 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.045 write=0.004
+   ->  Index Scan using snippets_20261225_pkey on snippets_20261225 snippets_30  (cost=0.29..2.51 rows=1 width=732) (actual time=0.062..0.062 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.050 write=0.003
+   ->  Index Scan using snippets_20261226_pkey on snippets_20261226 snippets_31  (cost=0.28..2.50 rows=1 width=759) (actual time=0.083..0.083 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.071 write=0.004
+   ->  Seq Scan on snippets_20261227 snippets_32  (cost=0.00..0.00 rows=1 width=82) (actual time=0.002..0.002 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+   ->  Seq Scan on snippets_20261228 snippets_33  (cost=0.00..0.00 rows=1 width=82) (actual time=0.004..0.004 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+   ->  Seq Scan on snippets_20261229 snippets_34  (cost=0.00..0.00 rows=1 width=82) (actual time=0.001..0.001 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'wB5wEHft'::text) AND (expires_at > now()))
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.731 ms
+ Execution Time: 3.205 ms
+(138 rows)
+
+=== Q3 GET expired-but-not-cleaned snippet (404 through the expires_at filter) ===
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Append  (cost=0.00..84.13 rows=37 width=666) (actual time=1.960..1.965 rows=0 loops=1)
+   Buffers: shared hit=40 read=29 written=29
+   I/O Timings: shared read=1.576 write=0.149
+   Subplans Removed: 3
+   ->  Index Scan using snippets_20261126_pkey on snippets_20261126 snippets_1  (cost=0.43..2.65 rows=1 width=731) (actual time=0.187..0.187 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.150 write=0.021
+   ->  Index Scan using snippets_20261127_pkey on snippets_20261127 snippets_2  (cost=0.42..2.64 rows=1 width=737) (actual time=0.115..0.115 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.093 write=0.013
+   ->  Index Scan using snippets_20261128_pkey on snippets_20261128 snippets_3  (cost=0.42..2.64 rows=1 width=736) (actual time=0.072..0.072 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.061 write=0.005
+   ->  Index Scan using snippets_20261129_pkey on snippets_20261129 snippets_4  (cost=0.42..2.64 rows=1 width=736) (actual time=0.061..0.061 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.006
+   ->  Index Scan using snippets_20261130_pkey on snippets_20261130 snippets_5  (cost=0.42..2.64 rows=1 width=733) (actual time=0.063..0.064 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.048 write=0.007
+   ->  Index Scan using snippets_20261201_pkey on snippets_20261201 snippets_6  (cost=0.42..2.64 rows=1 width=732) (actual time=0.117..0.117 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.104 write=0.005
+   ->  Index Scan using snippets_20261202_pkey on snippets_20261202 snippets_7  (cost=0.42..2.64 rows=1 width=738) (actual time=0.075..0.075 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2 read=1 written=1
+         I/O Timings: shared read=0.057 write=0.004
+   ->  Index Scan using snippets_20261203_pkey on snippets_20261203 snippets_8  (cost=0.29..2.51 rows=1 width=731) (actual time=0.055..0.055 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.045 write=0.003
+   ->  Index Scan using snippets_20261204_pkey on snippets_20261204 snippets_9  (cost=0.29..2.51 rows=1 width=736) (actual time=0.064..0.064 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.054 write=0.004
+   ->  Index Scan using snippets_20261205_pkey on snippets_20261205 snippets_10  (cost=0.29..2.51 rows=1 width=737) (actual time=0.005..0.005 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2
+   ->  Index Scan using snippets_20261206_pkey on snippets_20261206 snippets_11  (cost=0.29..2.51 rows=1 width=740) (actual time=0.049..0.049 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.003
+   ->  Index Scan using snippets_20261207_pkey on snippets_20261207 snippets_12  (cost=0.29..2.51 rows=1 width=739) (actual time=0.051..0.051 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.041 write=0.005
+   ->  Index Scan using snippets_20261208_pkey on snippets_20261208 snippets_13  (cost=0.29..2.51 rows=1 width=725) (actual time=0.050..0.050 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.041 write=0.004
+   ->  Index Scan using snippets_20261209_pkey on snippets_20261209 snippets_14  (cost=0.29..2.51 rows=1 width=743) (actual time=0.053..0.053 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.003
+   ->  Index Scan using snippets_20261210_pkey on snippets_20261210 snippets_15  (cost=0.29..2.51 rows=1 width=733) (actual time=0.051..0.051 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.043 write=0.004
+   ->  Index Scan using snippets_20261211_pkey on snippets_20261211 snippets_16  (cost=0.29..2.51 rows=1 width=741) (actual time=0.059..0.059 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.005
+   ->  Index Scan using snippets_20261212_pkey on snippets_20261212 snippets_17  (cost=0.29..2.51 rows=1 width=733) (actual time=0.053..0.053 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.044 write=0.003
+   ->  Index Scan using snippets_20261213_pkey on snippets_20261213 snippets_18  (cost=0.29..2.51 rows=1 width=732) (actual time=0.066..0.066 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.055 write=0.004
+   ->  Index Scan using snippets_20261214_pkey on snippets_20261214 snippets_19  (cost=0.29..2.51 rows=1 width=728) (actual time=0.054..0.054 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.044 write=0.003
+   ->  Index Scan using snippets_20261215_pkey on snippets_20261215 snippets_20  (cost=0.29..2.51 rows=1 width=739) (actual time=0.056..0.056 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.005
+   ->  Index Scan using snippets_20261216_pkey on snippets_20261216 snippets_21  (cost=0.29..2.51 rows=1 width=734) (actual time=0.053..0.053 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.005
+   ->  Index Scan using snippets_20261217_pkey on snippets_20261217 snippets_22  (cost=0.29..2.51 rows=1 width=729) (actual time=0.096..0.096 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.087 write=0.003
+   ->  Index Scan using snippets_20261218_pkey on snippets_20261218 snippets_23  (cost=0.29..2.51 rows=1 width=739) (actual time=0.055..0.055 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.043 write=0.005
+   ->  Index Scan using snippets_20261219_pkey on snippets_20261219 snippets_24  (cost=0.29..2.51 rows=1 width=741) (actual time=0.052..0.053 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.041 write=0.005
+   ->  Index Scan using snippets_20261220_pkey on snippets_20261220 snippets_25  (cost=0.29..2.51 rows=1 width=730) (actual time=0.052..0.052 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.004
+   ->  Index Scan using snippets_20261221_pkey on snippets_20261221 snippets_26  (cost=0.29..2.51 rows=1 width=735) (actual time=0.056..0.056 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.047 write=0.003
+   ->  Index Scan using snippets_20261222_pkey on snippets_20261222 snippets_27  (cost=0.29..2.51 rows=1 width=739) (actual time=0.055..0.055 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.008
+   ->  Index Scan using snippets_20261223_pkey on snippets_20261223 snippets_28  (cost=0.29..2.51 rows=1 width=743) (actual time=0.052..0.052 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.041 write=0.002
+   ->  Index Scan using snippets_20261224_pkey on snippets_20261224 snippets_29  (cost=0.29..2.51 rows=1 width=743) (actual time=0.051..0.051 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.042 write=0.004
+   ->  Index Scan using snippets_20261225_pkey on snippets_20261225 snippets_30  (cost=0.29..2.51 rows=1 width=732) (actual time=0.061..0.061 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=1 read=1 written=1
+         I/O Timings: shared read=0.049 write=0.004
+   ->  Index Scan using snippets_20261226_pkey on snippets_20261226 snippets_31  (cost=0.28..2.50 rows=1 width=759) (actual time=0.004..0.004 rows=0 loops=1)
+         Index Cond: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+         Buffers: shared hit=2
+   ->  Seq Scan on snippets_20261227 snippets_32  (cost=0.00..0.00 rows=1 width=82) (actual time=0.005..0.005 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+   ->  Seq Scan on snippets_20261228 snippets_33  (cost=0.00..0.00 rows=1 width=82) (actual time=0.001..0.001 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+   ->  Seq Scan on snippets_20261229 snippets_34  (cost=0.00..0.00 rows=1 width=82) (actual time=0.001..0.001 rows=0 loops=1)
+         Filter: (((paste_key)::text = 'qKUkJt93'::text) AND (expires_at > now()))
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.542 ms
+ Execution Time: 2.051 ms
+(136 rows)
+
+=== Q4 idempotency lookup by key ===
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idempotency_keys_pkey on idempotency_keys  (cost=0.42..2.64 rows=1 width=74) (actual time=0.238..0.238 rows=1 loops=1)
+   Index Cond: ((idem_key)::text = 'fe7ecc4d-e28b-2c83-c016-b5c6c2acd826'::text)
+   Buffers: shared hit=1 read=3 written=3
+   I/O Timings: shared read=0.203 write=0.015
+ Planning:
+   Buffers: shared hit=54 read=6 written=6
+   I/O Timings: shared read=0.394 write=0.029
+ Planning Time: 0.642 ms
+ Execution Time: 0.247 ms
+(9 rows)
+
+=== Q5 create: idempotency claim, snippet insert, idempotency update (rolled back) ===
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Insert on idempotency_keys  (cost=0.00..0.01 rows=0 width=0) (actual time=0.455..0.456 rows=0 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=13 read=5 dirtied=1 written=4
+   I/O Timings: shared read=0.344 write=0.019
+   ->  Result  (cost=0.00..0.01 rows=1 width=392) (actual time=0.001..0.001 rows=1 loops=1)
+ Planning Time: 0.034 ms
+ Execution Time: 0.464 ms
+(9 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Insert on snippets  (cost=0.28..2.51 rows=0 width=0) (actual time=0.637..0.637 rows=0 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=9 read=10 dirtied=3 written=10
+   I/O Timings: shared read=0.502 write=0.063
+   ->  Index Scan using text_pool_pkey on text_pool  (cost=0.28..2.51 rows=1 width=769) (actual time=0.027..0.028 rows=1 loops=1)
+         Index Cond: (id = 17)
+         Buffers: shared read=3 written=3
+         I/O Timings: shared read=0.005 write=0.010
+ Planning:
+   Buffers: shared hit=32 read=4 written=4
+   I/O Timings: shared read=0.009 write=0.018
+ Planning Time: 0.207 ms
+ Execution Time: 0.649 ms
+(15 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Update on idempotency_keys  (cost=0.42..2.64 rows=0 width=0) (actual time=0.027..0.027 rows=0 loops=1)
+   Buffers: shared hit=6
+   ->  Index Scan using idempotency_keys_pkey on idempotency_keys  (cost=0.42..2.64 rows=1 width=40) (actual time=0.010..0.010 rows=1 loops=1)
+         Index Cond: ((idem_key)::text = 'ca94efe2-a58c-2716-8edf-3d35102dbb6d'::text)
+         Buffers: shared hit=4
+ Planning Time: 0.117 ms
+ Execution Time: 0.092 ms
+(7 rows)
+
+=== Q6 cleanup: DELETE expired snippets (rolled back; WAL shown) ===
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Delete on snippets  (cost=0.00..145001.99 rows=0 width=0) (actual time=8304.920..8305.607 rows=0 loops=1)
+   Delete on snippets_20261123 snippets_1
+   Delete on snippets_20261124 snippets_2
+   Delete on snippets_20261125 snippets_3
+   Delete on snippets_20261126 snippets_4
+   Delete on snippets_20261127 snippets
+   Delete on snippets_20261128 snippets
+   Delete on snippets_20261129 snippets
+   Delete on snippets_20261130 snippets
+   Delete on snippets_20261201 snippets
+   Delete on snippets_20261202 snippets
+   Delete on snippets_20261203 snippets
+   Delete on snippets_20261204 snippets
+   Delete on snippets_20261205 snippets
+   Delete on snippets_20261206 snippets
+   Delete on snippets_20261207 snippets
+   Delete on snippets_20261208 snippets
+   Delete on snippets_20261209 snippets
+   Delete on snippets_20261210 snippets
+   Delete on snippets_20261211 snippets
+   Delete on snippets_20261212 snippets
+   Delete on snippets_20261213 snippets
+   Delete on snippets_20261214 snippets
+   Delete on snippets_20261215 snippets
+   Delete on snippets_20261216 snippets
+   Delete on snippets_20261217 snippets
+   Delete on snippets_20261218 snippets
+   Delete on snippets_20261219 snippets
+   Delete on snippets_20261220 snippets
+   Delete on snippets_20261221 snippets
+   Delete on snippets_20261222 snippets
+   Delete on snippets_20261223 snippets
+   Delete on snippets_20261224 snippets
+   Delete on snippets_20261225 snippets
+   Delete on snippets_20261226 snippets
+   Delete on snippets_20261227 snippets
+   Delete on snippets_20261228 snippets
+   Delete on snippets_20261229 snippets
+   Buffers: shared hit=686065 read=126647 dirtied=119354 written=108223
+   I/O Timings: shared read=3472.924 write=514.759
+   WAL: records=525064 fpi=131680 bytes=1072169384
+   ->  Append  (cost=0.00..145001.99 rows=403987 width=10) (actual time=5.615..3957.850 rows=403609 loops=1)
+         Buffers: shared hit=4 read=106927 dirtied=97479 written=91563
+         I/O Timings: shared read=2168.686 write=437.370
+         Subplans Removed: 33
+         ->  Seq Scan on snippets_20261123 snippets_1  (cost=0.00..0.00 rows=1 width=10) (actual time=0.003..0.003 rows=0 loops=1)
+               Filter: (expires_at <= now())
+         ->  Seq Scan on snippets_20261124 snippets_2  (cost=0.00..15535.43 rows=139015 width=10) (actual time=5.611..274.643 rows=139029 loops=1)
+               Filter: (expires_at <= now())
+               Buffers: shared read=13450 dirtied=13450 written=11951
+               I/O Timings: shared read=153.411 write=55.103
+         ->  Seq Scan on snippets_20261125 snippets_3  (cost=0.00..16675.23 rows=149667 width=10) (actual time=0.515..475.366 rows=149682 loops=1)
+               Filter: (expires_at <= now())
+               Buffers: shared read=14430 dirtied=14430 written=13548
+               I/O Timings: shared read=328.668 write=77.062
+         ->  Bitmap Heap Scan on snippets_20261126 snippets_4  (cost=18176.71..98886.04 rows=115222 width=10) (actual time=421.181..3156.189 rows=114898 loops=1)
+               Recheck Cond: (expires_at <= now())
+               Heap Blocks: exact=70957
+               Buffers: shared hit=4 read=79047 dirtied=69599 written=66064
+               I/O Timings: shared read=1686.607 write=305.206
+               ->  Bitmap Index Scan on snippets_20261126_pkey  (cost=0.00..18147.90 rows=115222 width=0) (actual time=401.837..401.838 rows=114898 loops=1)
+                     Index Cond: (expires_at <= now())
+                     Buffers: shared hit=4 read=8090 written=7253
+                     I/O Timings: shared read=292.403 write=35.126
+ Planning:
+   Buffers: shared hit=7
+ Planning Time: 0.587 ms
+ JIT:
+   Functions: 14
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.406 ms, Inlining 0.000 ms, Optimization 0.400 ms, Emission 7.269 ms, Total 8.074 ms
+ Execution Time: 8330.233 ms
+(72 rows)
+
+=== Q7 cleanup of idempotency keys older than 24 h (rolled back) ===
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Delete on idempotency_keys  (cost=23.71..1882.08 rows=0 width=0) (actual time=21.275..21.277 rows=0 loops=1)
+   Buffers: shared hit=1821 read=1659 dirtied=1652 written=1659
+   I/O Timings: shared read=9.320 write=6.340
+   WAL: records=1792 fpi=25 bytes=267693
+   ->  Bitmap Heap Scan on idempotency_keys  (cost=23.71..1882.08 rows=1869 width=6) (actual time=3.522..20.397 rows=1792 loops=1)
+         Recheck Cond: (created_at < (now() - '24:00:00'::interval))
+         Heap Blocks: exact=1653
+         Buffers: shared hit=4 read=1659 dirtied=1627 written=1659
+         I/O Timings: shared read=9.320 write=6.340
+         ->  Bitmap Index Scan on idem_created_idx  (cost=0.00..23.25 rows=1869 width=0) (actual time=3.313..3.314 rows=1792 loops=1)
+               Index Cond: (created_at < (now() - '24:00:00'::interval))
+               Buffers: shared hit=3 read=7 written=7
+               I/O Timings: shared read=3.080 write=0.044
+ Planning:
+   Buffers: shared hit=7 read=4 dirtied=1 written=4
+   I/O Timings: shared read=1.133 write=0.020
+ Planning Time: 1.332 ms
+ Execution Time: 21.301 ms
+(18 rows)
+

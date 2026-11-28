@@ -1,0 +1,6 @@
+{'label': 'cleanup_v1_big', 'schema': 'v1', 'strategy': 'big_delete', 'expired_rows_before': 1001203, 'expired_rows_after': 1542, 'cleanup_seconds': 86.031, 'wal_mb': 2279.2, 'size_mb_before': 3605, 'size_mb_after_cleanup': 3605, 'vacuum_seconds': 39.18, 'size_mb_after_vacuum': 3439}
+{'label': 'cleanup_v1_batch', 'schema': 'v1', 'strategy': 'batch_delete', 'expired_rows_before': 1011767, 'expired_rows_after': 2, 'cleanup_seconds': 106.35, 'wal_mb': 2649.4, 'size_mb_before': 3610, 'size_mb_after_cleanup': 3610, 'vacuum_seconds': 62.307, 'size_mb_after_vacuum': 3445}
+ERROR:  could not extend file "base/16384/2517221": No space left on device
+HINT:  Check free disk space.
+{'label': 'cleanup_p31_drop', 'schema': 'p31', 'strategy': 'drop_partitions', 'expired_rows_before': 35101, 'expired_rows_after': 410, 'cleanup_seconds': 22.133, 'wal_mb': 121.5, 'size_mb_before': 0, 'size_mb_after_cleanup': 0, 'vacuum_seconds': 4.753, 'size_mb_after_vacuum': 0}
+CLEANUP_DONE

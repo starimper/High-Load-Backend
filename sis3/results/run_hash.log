@@ -1,0 +1,14 @@
+psql:/mnt/user-data/outputs/sis3/sql/04_hash_partitioned.sql:5: NOTICE:  schema "h16" does not exist, skipping
+{'label': 'v1b_nfr', 'op': 'read', 'n': 80462, 'tps': 1005.8, 'mean_ms': 0.295, 'p50_ms': 0.242, 'p95_ms': 0.446, 'p99_ms': 0.873, 'max_ms': 55.951, 'lag_p99_ms': 0.249}
+{'label': 'v1b_nfr', 'op': 'write', 'n': 4102, 'tps': 51.3, 'mean_ms': 1.475, 'p50_ms': 1.193, 'p95_ms': 2.089, 'p99_ms': 5.385, 'max_ms': 65.588, 'lag_p99_ms': 0.246}
+{'label': 'v1b_peak', 'op': 'read', 'n': 239696, 'tps': 2996.2, 'mean_ms': 0.263, 'p50_ms': 0.206, 'p95_ms': 0.454, 'p99_ms': 1.173, 'max_ms': 47.392, 'lag_p99_ms': 0.304}
+{'label': 'v1b_peak', 'op': 'write', 'n': 12428, 'tps': 155.3, 'mean_ms': 1.353, 'p50_ms': 1.113, 'p95_ms': 2.367, 'p99_ms': 5.655, 'max_ms': 29.92, 'lag_p99_ms': 0.303}
+{'label': 'v1b_sat_reads', 'op': 'read', 'n': 611759, 'tps': 17478.8, 'mean_ms': 0.912, 'p50_ms': 0.824, 'p95_ms': 1.686, 'p99_ms': 2.604, 'max_ms': 342.294, 'lag_p99_ms': 0.0}
+{'label': 'v1b_sat_writes', 'op': 'write', 'n': 109110, 'tps': 3117.4, 'mean_ms': 5.123, 'p50_ms': 4.78, 'p95_ms': 7.435, 'p99_ms': 10.175, 'max_ms': 102.687, 'lag_p99_ms': 0.0}
+{'label': 'h16_nfr', 'op': 'read', 'n': 79692, 'tps': 996.1, 'mean_ms': 0.528, 'p50_ms': 0.405, 'p95_ms': 0.89, 'p99_ms': 1.802, 'max_ms': 133.322, 'lag_p99_ms': 0.392}
+{'label': 'h16_nfr', 'op': 'write', 'n': 4200, 'tps': 52.5, 'mean_ms': 2.322, 'p50_ms': 1.397, 'p95_ms': 3.442, 'p99_ms': 14.731, 'max_ms': 192.739, 'lag_p99_ms': 0.316}
+{'label': 'h16_peak', 'op': 'read', 'n': 240323, 'tps': 3004.0, 'mean_ms': 0.994, 'p50_ms': 0.396, 'p95_ms': 3.113, 'p99_ms': 13.155, 'max_ms': 71.512, 'lag_p99_ms': 9.129}
+{'label': 'h16_peak', 'op': 'write', 'n': 12811, 'tps': 160.1, 'mean_ms': 3.851, 'p50_ms': 1.861, 'p95_ms': 15.831, 'p99_ms': 30.651, 'max_ms': 79.174, 'lag_p99_ms': 9.99}
+{'label': 'h16_sat_reads', 'op': 'read', 'n': 310836, 'tps': 8881.0, 'mean_ms': 1.797, 'p50_ms': 1.591, 'p95_ms': 3.501, 'p99_ms': 5.092, 'max_ms': 68.392, 'lag_p99_ms': 0.0}
+{'label': 'h16_sat_writes', 'op': 'write', 'n': 118661, 'tps': 3390.3, 'mean_ms': 4.711, 'p50_ms': 4.382, 'p95_ms': 7.035, 'p99_ms': 9.316, 'max_ms': 212.48, 'lag_p99_ms': 0.0}
+HASH_DONE

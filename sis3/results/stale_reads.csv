@@ -1,0 +1,4 @@
+label,inserts,stale_reads,stale_pct,visible_p50_ms,visible_p99_ms,visible_max_ms
+stale_under_flood,1500,1109,73.93,1.31,6.56,84.11
+stale_idle,3000,2964,98.8,0.62,1.82,15.22
+stale_at_150_writes_per_s,2000,1922,96.1,0.72,3.45,13.51

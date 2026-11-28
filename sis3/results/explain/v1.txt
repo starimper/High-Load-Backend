@@ -1,0 +1,141 @@
+=== Q1 GET existing snippet: SELECT ... WHERE paste_key = $1 AND expires_at > now() ===
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Index Scan using snippets_pkey on snippets  (cost=0.43..2.65 rows=1 width=733) (actual time=0.210..0.211 rows=1 loops=1)
+   Index Cond: ((paste_key)::text = 'rReClncs'::text)
+   Filter: (expires_at > now())
+   Buffers: shared hit=2 read=2
+   I/O Timings: shared read=0.189
+ Planning:
+   Buffers: shared hit=168
+ Planning Time: 0.900 ms
+ Execution Time: 0.225 ms
+(9 rows)
+
+=== Q2 GET missing key (404) ===
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Index Scan using snippets_pkey on snippets  (cost=0.43..2.65 rows=1 width=733) (actual time=0.131..0.132 rows=0 loops=1)
+   Index Cond: ((paste_key)::text = 'wB5wEHft'::text)
+   Filter: (expires_at > now())
+   Buffers: shared hit=2 read=1
+   I/O Timings: shared read=0.118
+ Planning Time: 0.089 ms
+ Execution Time: 0.137 ms
+(7 rows)
+
+=== Q3 GET expired-but-not-cleaned snippet (404 through the expires_at filter) ===
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Index Scan using snippets_pkey on snippets  (cost=0.43..2.65 rows=1 width=733) (actual time=0.116..0.116 rows=0 loops=1)
+   Index Cond: ((paste_key)::text = 'qKUkJt93'::text)
+   Filter: (expires_at > now())
+   Rows Removed by Filter: 1
+   Buffers: shared hit=3 read=1
+   I/O Timings: shared read=0.090
+ Planning Time: 0.072 ms
+ Execution Time: 0.121 ms
+(8 rows)
+
+=== Q4 idempotency lookup by key ===
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idempotency_keys_pkey on idempotency_keys  (cost=0.42..2.64 rows=1 width=74) (actual time=0.220..0.220 rows=1 loops=1)
+   Index Cond: ((idem_key)::text = 'fe7ecc4d-e28b-2c83-c016-b5c6c2acd826'::text)
+   Buffers: shared hit=2 read=2
+   I/O Timings: shared read=0.197
+ Planning:
+   Buffers: shared hit=57 read=1
+   I/O Timings: shared read=0.017
+ Planning Time: 0.255 ms
+ Execution Time: 0.230 ms
+(9 rows)
+
+=== Q5 create: idempotency claim, snippet insert, idempotency update (rolled back) ===
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Insert on idempotency_keys  (cost=0.00..0.01 rows=0 width=0) (actual time=0.103..0.104 rows=0 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=15 read=1 dirtied=1
+   I/O Timings: shared read=0.006
+   ->  Result  (cost=0.00..0.01 rows=1 width=392) (actual time=0.001..0.001 rows=1 loops=1)
+ Planning Time: 0.060 ms
+ Execution Time: 0.112 ms
+(9 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Insert on snippets  (cost=0.28..2.51 rows=0 width=0) (actual time=0.599..0.600 rows=0 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=14 read=4 dirtied=2
+   I/O Timings: shared read=0.522
+   ->  Index Scan using text_pool_pkey on text_pool  (cost=0.28..2.51 rows=1 width=769) (actual time=0.110..0.111 rows=1 loops=1)
+         Index Cond: (id = 17)
+         Buffers: shared hit=2 read=1
+         I/O Timings: shared read=0.098
+ Planning:
+   Buffers: shared hit=36
+ Planning Time: 0.217 ms
+ Execution Time: 0.610 ms
+(14 rows)
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Update on idempotency_keys  (cost=0.42..2.64 rows=0 width=0) (actual time=0.023..0.024 rows=0 loops=1)
+   Buffers: shared hit=6
+   ->  Index Scan using idempotency_keys_pkey on idempotency_keys  (cost=0.42..2.64 rows=1 width=40) (actual time=0.008..0.008 rows=1 loops=1)
+         Index Cond: ((idem_key)::text = 'ca94efe2-a58c-2716-8edf-3d35102dbb6d'::text)
+         Buffers: shared hit=4
+ Planning Time: 0.084 ms
+ Execution Time: 0.061 ms
+(7 rows)
+
+=== Q6 cleanup: DELETE expired snippets (rolled back; WAL shown) ===
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Delete on snippets  (cost=0.43..218365.62 rows=0 width=0) (actual time=3538.978..3538.979 rows=0 loops=1)
+   Buffers: shared hit=1020231 read=96638 dirtied=95169 written=93203
+   I/O Timings: shared read=1842.926 write=531.594
+   WAL: records=510531 fpi=2328 bytes=46065861
+   ->  Index Scan using snippets_expires_idx on snippets  (cost=0.43..218365.62 rows=398814 width=6) (actual time=4.094..2094.304 rows=392414 loops=1)
+         Index Cond: (expires_at <= now())
+         Buffers: shared hit=318807 read=74986 dirtied=68136 written=72644
+         I/O Timings: shared read=1041.298 write=407.847
+         WAL: records=1 bytes=57
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.040 ms
+ JIT:
+   Functions: 4
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.177 ms, Inlining 0.000 ms, Optimization 0.239 ms, Emission 3.277 ms, Total 3.693 ms
+ Execution Time: 3554.606 ms
+(17 rows)
+
+=== Q7 cleanup of idempotency keys older than 24 h (rolled back) ===
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Delete on idempotency_keys  (cost=20.42..1620.59 rows=0 width=0) (actual time=70.616..70.618 rows=0 loops=1)
+   Buffers: shared hit=1544 read=1439 dirtied=1433 written=1426
+   I/O Timings: shared read=57.412 write=7.455
+   WAL: records=1540 fpi=18 bytes=206226
+   ->  Bitmap Heap Scan on idempotency_keys  (cost=20.42..1620.59 rows=1586 width=6) (actual time=0.440..69.618 rows=1540 loops=1)
+         Recheck Cond: (created_at < (now() - '24:00:00'::interval))
+         Heap Blocks: exact=1434
+         Buffers: shared hit=4 read=1439 dirtied=1415 written=1426
+         I/O Timings: shared read=57.412 write=7.455
+         ->  Bitmap Index Scan on idem_created_idx  (cost=0.00..20.02 rows=1586 width=0) (actual time=0.251..0.252 rows=1540 loops=1)
+               Index Cond: (created_at < (now() - '24:00:00'::interval))
+               Buffers: shared hit=3 read=6 written=6
+               I/O Timings: shared read=0.012 write=0.033
+ Planning:
+   Buffers: shared hit=3 read=5 dirtied=1 written=5
+   I/O Timings: shared read=0.017 write=0.033
+ Planning Time: 0.199 ms
+ Execution Time: 70.644 ms
+(18 rows)
+

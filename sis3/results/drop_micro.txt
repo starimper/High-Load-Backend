@@ -1,0 +1,4 @@
+NOTICE:  table "scratch_part" does not exist, skipping
+NOTICE:  table "scratch_del" does not exist, skipping
+DROP seconds=.581025576 wal_mb=0.0
+DELETE seconds=4.845169629 wal_mb=1445.1

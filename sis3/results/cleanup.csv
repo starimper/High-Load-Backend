@@ -1,0 +1,4 @@
+label,schema,strategy,expired_rows_before,expired_rows_after,cleanup_seconds,wal_mb,size_mb_before,size_mb_after_cleanup,vacuum_seconds,size_mb_after_vacuum
+cleanup_v1_big,v1,big_delete,1001203,1542,86.031,2279.2,3605,3605,39.18,3439
+cleanup_v1_batch,v1,batch_delete,1011767,2,106.35,2649.4,3610,3610,62.307,3445
+cleanup_p31_drop,p31,drop_partitions,1001709,389,2.133,7.2,0,0,0.141,0

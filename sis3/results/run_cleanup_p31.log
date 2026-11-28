@@ -1,0 +1,2 @@
+{'label': 'cleanup_p31_drop', 'schema': 'p31', 'strategy': 'drop_partitions', 'expired_rows_before': 1001709, 'expired_rows_after': 389, 'cleanup_seconds': 2.133, 'wal_mb': 7.2, 'size_mb_before': 0, 'size_mb_after_cleanup': 0, 'vacuum_seconds': 0.141, 'size_mb_after_vacuum': 0}
+CLEANUP_DONE
