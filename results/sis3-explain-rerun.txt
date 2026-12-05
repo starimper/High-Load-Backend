@@ -1,0 +1,126 @@
+SET
+                                                                      QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using snippets_p7_key_uq on public.snippets_p7 snippets  (cost=0.29..8.31 rows=1 width=1044) (actual time=0.027..0.027 rows=0.00 loops=1)
+   Output: snippets.paste_key, snippets.content, snippets.blob_id, snippets.created_at, snippets.expires_at
+   Index Cond: ((snippets.paste_key)::text = 'Ab12Cd34'::text)
+   Filter: (snippets.expires_at > now())
+   Index Searches: 1
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=206
+ Planning Time: 2.028 ms
+ Execution Time: 0.051 ms
+(10 rows)
+
+                                                                                       QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=4.96..665.40 rows=1000 width=1044) (actual time=0.402..1.353 rows=1000.00 loops=1)
+   Output: snippets.paste_key, snippets.content, snippets.blob_id, snippets.created_at, snippets.expires_at
+   Buffers: shared hit=350
+   ->  Merge Append  (cost=4.96..274452.35 rows=415550 width=1044) (actual time=0.400..1.290 rows=1000.00 loops=1)
+         Sort Key: snippets.expires_at
+         Buffers: shared hit=350
+         ->  Index Scan using snippets_p0_expires_at_idx on public.snippets_p0 snippets_1  (cost=0.29..17044.07 rows=25197 width=1044) (actual time=0.028..0.068 rows=50.00 loops=1)
+               Output: snippets_1.paste_key, snippets_1.content, snippets_1.blob_id, snippets_1.created_at, snippets_1.expires_at
+               Index Cond: (snippets_1.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=15
+         ->  Index Scan using snippets_p1_expires_at_idx on public.snippets_p1 snippets_2  (cost=0.29..16851.32 rows=24884 width=1044) (actual time=0.023..0.076 rows=67.00 loops=1)
+               Output: snippets_2.paste_key, snippets_2.content, snippets_2.blob_id, snippets_2.created_at, snippets_2.expires_at
+               Index Cond: (snippets_2.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=23
+         ->  Index Scan using snippets_p2_expires_at_idx on public.snippets_p2 snippets_3  (cost=0.29..16794.35 rows=24809 width=1044) (actual time=0.021..0.072 rows=64.00 loops=1)
+               Output: snippets_3.paste_key, snippets_3.content, snippets_3.blob_id, snippets_3.created_at, snippets_3.expires_at
+               Index Cond: (snippets_3.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=20
+         ->  Index Scan using snippets_p3_expires_at_idx on public.snippets_p3 snippets_4  (cost=0.29..16694.93 rows=24649 width=1044) (actual time=0.022..0.068 rows=61.00 loops=1)
+               Output: snippets_4.paste_key, snippets_4.content, snippets_4.blob_id, snippets_4.created_at, snippets_4.expires_at
+               Index Cond: (snippets_4.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=18
+         ->  Index Scan using snippets_p4_expires_at_idx on public.snippets_p4 snippets_5  (cost=0.29..16986.73 rows=25058 width=1044) (actual time=0.023..0.069 rows=56.00 loops=1)
+               Output: snippets_5.paste_key, snippets_5.content, snippets_5.blob_id, snippets_5.created_at, snippets_5.expires_at
+               Index Cond: (snippets_5.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=20
+         ->  Index Scan using snippets_p5_expires_at_idx on public.snippets_p5 snippets_6  (cost=0.29..16974.52 rows=25067 width=1044) (actual time=0.021..0.062 rows=56.00 loops=1)
+               Output: snippets_6.paste_key, snippets_6.content, snippets_6.blob_id, snippets_6.created_at, snippets_6.expires_at
+               Index Cond: (snippets_6.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=17
+         ->  Index Scan using snippets_p6_expires_at_idx on public.snippets_p6 snippets_7  (cost=0.29..16884.60 rows=24933 width=1044) (actual time=0.064..0.111 rows=63.00 loops=1)
+               Output: snippets_7.paste_key, snippets_7.content, snippets_7.blob_id, snippets_7.created_at, snippets_7.expires_at
+               Index Cond: (snippets_7.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=22
+         ->  Index Scan using snippets_p7_expires_at_idx on public.snippets_p7 snippets_8  (cost=0.29..15926.42 rows=27337 width=1044) (actual time=0.024..0.066 rows=62.00 loops=1)
+               Output: snippets_8.paste_key, snippets_8.content, snippets_8.blob_id, snippets_8.created_at, snippets_8.expires_at
+               Index Cond: (snippets_8.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=20
+         ->  Index Scan using snippets_p8_expires_at_idx on public.snippets_p8 snippets_9  (cost=0.29..16233.88 rows=27300 width=1044) (actual time=0.023..0.084 rows=76.00 loops=1)
+               Output: snippets_9.paste_key, snippets_9.content, snippets_9.blob_id, snippets_9.created_at, snippets_9.expires_at
+               Index Cond: (snippets_9.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=29
+         ->  Index Scan using snippets_p9_expires_at_idx on public.snippets_p9 snippets_10  (cost=0.29..16291.33 rows=26621 width=1044) (actual time=0.025..0.087 rows=79.00 loops=1)
+               Output: snippets_10.paste_key, snippets_10.content, snippets_10.blob_id, snippets_10.created_at, snippets_10.expires_at
+               Index Cond: (snippets_10.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=31
+         ->  Index Scan using snippets_p10_expires_at_idx on public.snippets_p10 snippets_11  (cost=0.29..16313.58 rows=26751 width=1044) (actual time=0.021..0.073 rows=70.00 loops=1)
+               Output: snippets_11.paste_key, snippets_11.content, snippets_11.blob_id, snippets_11.created_at, snippets_11.expires_at
+               Index Cond: (snippets_11.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=22
+         ->  Index Scan using snippets_p11_expires_at_idx on public.snippets_p11 snippets_12  (cost=0.29..16282.43 rows=26631 width=1044) (actual time=0.021..0.062 rows=48.00 loops=1)
+               Output: snippets_12.paste_key, snippets_12.content, snippets_12.blob_id, snippets_12.created_at, snippets_12.expires_at
+               Index Cond: (snippets_12.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=22
+         ->  Index Scan using snippets_p12_expires_at_idx on public.snippets_p12 snippets_13  (cost=0.29..16237.58 rows=26624 width=1044) (actual time=0.021..0.075 rows=74.00 loops=1)
+               Output: snippets_13.paste_key, snippets_13.content, snippets_13.blob_id, snippets_13.created_at, snippets_13.expires_at
+               Index Cond: (snippets_13.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=21
+         ->  Index Scan using snippets_p13_expires_at_idx on public.snippets_p13 snippets_14  (cost=0.29..16315.15 rows=26793 width=1044) (actual time=0.024..0.071 rows=59.00 loops=1)
+               Output: snippets_14.paste_key, snippets_14.content, snippets_14.blob_id, snippets_14.created_at, snippets_14.expires_at
+               Index Cond: (snippets_14.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=25
+         ->  Index Scan using snippets_p14_expires_at_idx on public.snippets_p14 snippets_15  (cost=0.29..16023.71 rows=26312 width=1044) (actual time=0.018..0.059 rows=60.00 loops=1)
+               Output: snippets_15.paste_key, snippets_15.content, snippets_15.blob_id, snippets_15.created_at, snippets_15.expires_at
+               Index Cond: (snippets_15.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=22
+         ->  Index Scan using snippets_p15_expires_at_idx on public.snippets_p15 snippets_16  (cost=0.29..16208.69 rows=26584 width=1044) (actual time=0.019..0.069 rows=70.00 loops=1)
+               Output: snippets_16.paste_key, snippets_16.content, snippets_16.blob_id, snippets_16.created_at, snippets_16.expires_at
+               Index Cond: (snippets_16.expires_at <= now())
+               Index Searches: 1
+               Buffers: shared hit=23
+ Planning:
+   Buffers: shared hit=814
+ Planning Time: 18.997 ms
+ Execution Time: 1.535 ms
+(90 rows)
+
+BEGIN
+                                                           QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------
+ Insert on public.snippets  (cost=0.00..0.02 rows=0 width=0) (actual time=5.639..5.640 rows=0.00 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=9 read=2 dirtied=2
+   I/O Timings: shared read=0.059
+   WAL: records=4 fpi=3 bytes=11452
+   ->  Result  (cost=0.00..0.02 rows=1 width=102) (actual time=0.002..0.003 rows=1.00 loops=1)
+         Output: 'ZZ99yy88'::character varying(8), now(), (now() + '01:00:00'::interval), 11, 'benchmark row'::text, NULL::uuid
+ Planning Time: 0.022 ms
+ Execution Time: 5.668 ms
+(11 rows)
+
+ROLLBACK

@@ -2,7 +2,7 @@
 # Starts the server (separate process), runs bytes, latency, throughput, then reliability. Results go to ./results
 cd "$(dirname "$0")"
 ./build.sh
-./run_server.sh > results/server.log 2>&1 &
+java -Dsun.net.httpserver.nodelay=true -Xmx2g -cp "target/pastebin-protocol.jar:lib/*" kz.kbtu.pastebin.ServerMain --protocol both --threads 16 > results/server.log 2>&1 &
 SERVER=$!
 sleep 3
 CP="target/pastebin-protocol.jar:lib/*"

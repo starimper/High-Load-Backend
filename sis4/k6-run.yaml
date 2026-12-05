@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sis4-k6
+  namespace: pastebin
+spec:
+  restartPolicy: Never
+  containers:
+  - name: k6
+    image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+    args: [run, -e, BASE_URL=http://pastebin.pastebin.svc.cluster.local, /scripts/load.js]
+    resources:
+      requests: { cpu: 100m, memory: 128Mi }
+      limits: { cpu: "1", memory: 1Gi }
+    volumeMounts:
+    - name: script
+      mountPath: /scripts
+      readOnly: true
+  volumes:
+  - name: script
+    configMap:
+      name: sis4-k6-script

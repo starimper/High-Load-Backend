@@ -5,8 +5,8 @@ import kz.kbtu.pastebin.core.FaultInjector;
 import kz.kbtu.pastebin.core.PasteService;
 import kz.kbtu.pastebin.grpc.GrpcPastebinClient;
 import kz.kbtu.pastebin.grpc.GrpcPastebinServer;
-import kz.kbtu.pastebin.rest.RestPastebinClient;
-import kz.kbtu.pastebin.rest.NettyRestPastebinServer;
+import kz.kbtu.pastebin.rest.client.RestPastebinClient;
+import kz.kbtu.pastebin.rest.server.NettyRestPastebinServer;
 
 import java.io.PrintWriter;
 import java.nio.file.Files;
@@ -237,7 +237,7 @@ public final class Benchmark {
     /** Read-heavy mixed workload: 80% 1 KB GET, 15% 64 KB GET, 5% 1 KB POST. */
     static void mixed() throws Exception {
         try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(out.resolve("mixed.csv")))) {
-            w.println("protocol,workload,threads,requests_per_s,p50_ms,p99_ms,errors");
+            w.println("protocol,workload,threads,requests_per_s,p50_ms,p95_ms,p99_ms,errors");
             for (String proto : List.of("grpc", "rest")) {
                 int port = proto.equals("grpc") ? grpcPort : restPort;
                 try (PastebinClient setup = client(proto, port, false)) {
@@ -268,9 +268,9 @@ public final class Benchmark {
                     List<Double> all = new ArrayList<>(); for (Future<List<Double>> f : fs) all.addAll(f.get()); ex.shutdown();
                     clients.forEach(PastebinClient::close);
                     Stats s = new Stats(all.stream().mapToDouble(Double::doubleValue).toArray());
-                    w.printf(Locale.ROOT, "%s,80%% GET 1KB + 15%% GET 64KB + 5%% POST 1KB,8,%.0f,%.3f,%.3f,%d%n",
-                            proto, all.size() / 6.0, s.pct(50), s.pct(99), errors.get());
-                    System.out.printf(Locale.ROOT, "%s mixed %.0f req/s p50=%.3f p99=%.3f errors=%d%n", proto, all.size() / 6.0, s.pct(50), s.pct(99), errors.get());
+                    w.printf(Locale.ROOT, "%s,80%% GET 1KB + 15%% GET 64KB + 5%% POST 1KB,8,%.0f,%.3f,%.3f,%.3f,%d%n",
+                            proto, all.size() / 6.0, s.pct(50), s.pct(95), s.pct(99), errors.get());
+                    System.out.printf(Locale.ROOT, "%s mixed %.0f req/s p50=%.3f p95=%.3f p99=%.3f errors=%d%n", proto, all.size() / 6.0, s.pct(50), s.pct(95), s.pct(99), errors.get());
                 }
             }
         }

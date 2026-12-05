@@ -5,8 +5,8 @@ import kz.kbtu.pastebin.core.*;
 import kz.kbtu.pastebin.grpc.GrpcPastebinClient;
 import kz.kbtu.pastebin.grpc.GrpcPastebinServer;
 import kz.kbtu.pastebin.grpc.Proto;
-import kz.kbtu.pastebin.rest.RestPastebinClient;
-import kz.kbtu.pastebin.rest.RestPastebinServer;
+import kz.kbtu.pastebin.rest.client.RestPastebinClient;
+import kz.kbtu.pastebin.rest.server.RestPastebinServer;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -158,8 +158,10 @@ public final class TestMain {
             now[0] = now[0].plusSeconds(601);
             try { s.get(a.key()); check(false, "still readable"); }
             catch (ServiceException e) { check(e.code() == ErrorCode.NOT_FOUND, "code"); }
-            now[0] = now[0].plus(Duration.ofHours(25));
-            var b = s.create("x", 600, UUID1); // key forgotten after 24 h -> new snippet
+            var afterSnippetExpiry = s.create("x", 600, UUID1);
+            check(!afterSnippetExpiry.replayed() && !afterSnippetExpiry.key().equals(a.key()), "replayed expired snippet");
+            now[0] = now[0].plus(Duration.ofHours(2));
+            var b = s.create("x", 600, UUID1); // key forgotten after 1 h -> new snippet
             check(!b.replayed(), "replayed after retention");
         });
         test("service: key collision is retried with a new key", () -> {

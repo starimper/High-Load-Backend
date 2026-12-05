@@ -5,5 +5,7 @@ smoke-results/
 smoke-throughput/
 results/server.log
 results/*-debug.log
+results/easy-benchmark-*/
+data/blobs/
 .idea/workspace.xml
 .idea/httpRequests/

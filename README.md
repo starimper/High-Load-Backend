@@ -1,150 +1,227 @@
-# Pastebin Protocol Implementation
+# REST Pastebin
 
-This project implements the Pastebin service interface from SIS #1: create a text snippet with a TTL and read it by key. It provides a browser-friendly REST/JSON API and a gRPC HTTP/2 API over one shared service implementation. It includes idempotency, bounded retries, timeouts, PostgreSQL persistence, tests, and reproducible protocol benchmarks.
+This project is a browser-friendly Pastebin service built around a REST/JSON API. Users can create text snippets, assign a time-to-live (TTL), and open the resulting local link in a browser.
 
-## 1. Protocol decision
+The current application is REST-first. It starts the Netty REST server by default and uses one shared business service for validation, idempotency, expiration, and persistence. A separate gRPC adapter remains in the repository only as a comparison model for the protocol benchmark; it is not part of the normal browser deployment.
 
-The intended system design is REST/JSON for public users and gRPC for internal service-to-service calls.
-
-gRPC is useful internally because Protobuf provides a compact typed contract, HTTP/2 supports multiplexing, metadata carries deadlines and idempotency keys, and generated clients reduce contract drift. REST remains public because browsers, scripts, and ordinary HTTP tools support it directly. WebSocket is unnecessary because Pastebin has request/response traffic and no server push.
-
-The benchmark is deliberately honest: it compares this implementation pair, not universal protocol constants. For this text-snippet workload, gRPC's advantage is workload-dependent and modest; REST is a practical public interface.
-
-## 2. Architecture
+## 1. Current REST architecture
 
 ```mermaid
 flowchart LR
-  B["Browser / REST client"] --> R["REST adapter\nHTTP/1.1 + JSON :8080"]
-  C["gRPC client / benchmark"] --> G["gRPC adapter\nHTTP/2 + Protobuf :9090"]
-  subgraph S["ServerMain --protocol both"]
-    R --> P["PasteService\nvalidation, keys, idempotency, expiry"]
-    G --> P
-    P --> D["In-memory store\nor PostgreSQL demo adapter"]
-  end
-  D -. "SIS #1 production design" .-> X["Redis + PostgreSQL + S3\nplus cleanup worker"]
+    B["Browser or REST client"] --> H["Netty REST server\nHTTP/1.1 + JSON\n127.0.0.1:8080"]
+    H --> V["Request validation\n1 MiB limit\nTTL validation"]
+    V --> I["Idempotency-Key\nreplay protection"]
+    I --> W["WriteService\ncreate + idempotency"]
+    H --> C["Bounded cache-aside\nlocal + optional Redis"]
+    C --> R["ReadService\nread + expiry checks"]
+    W --> S["Shared persistence rules"]
+    R --> S
+    S --> D["PostgreSQL adapter"]
+    D --> F["Local blob directory\ncontent over 64 KB"]
+    H --> O["Health, readiness\nand metrics"]
+    W -. optional async event .-> K["Kafka\npaste.created"]
 ```
 
-- Both adapters use one `PasteService`, so the protocol comparison shares business logic.
-- The browser demo is REST on `http://localhost:8080/`. gRPC is available on port `9090` for native clients and benchmarks.
-- PostgreSQL is an optional demo persistence adapter. Redis, S3, the gateway, and the cleanup worker from SIS #1 are not implemented here.
-- PostgreSQL uses HikariCP and Flyway migration `V1__create_pastebin_tables.sql`.
-- Demo servers bind to `127.0.0.1`.
+The request path is deliberately simple:
 
-### Target production architecture
+1. The browser sends JSON to the REST server.
+2. The server validates the JSON, TTL, body size, and optional idempotency key.
+3. `WriteService` creates a random eight-character key and enforces idempotency rules.
+4. `ReadService` checks expiration and reads through the bounded cache before PostgreSQL.
+5. Both application services share the PostgreSQL adapter in the current single-process deployment.
+6. Flyway creates the schema and HikariCP manages the JDBC pool.
+7. PostgreSQL stores content up to 64 KB in the row. Larger content is stored in the configured local blob directory and referenced by UUID.
 
-The following is the complete target architecture from SIS #1. It is the design the project is moving toward, not a claim that every component is implemented in this repository.
+The local blob directory is a teaching/demo substitute for the S3 object storage described in SIS #1. Redis is an optional shared read cache configured with `REDIS_HOST` and `REDIS_PORT`; each pod retains a bounded local cache as its first level. When `KAFKA_BOOTSTRAP_SERVERS` is configured, successful non-replayed creates publish an asynchronous `paste.created` event for a background analytics consumer. Delivery is best effort and does not replace PostgreSQL as the source of truth. S3, an API gateway, authentication, and multi-AZ deployment are not implemented here.
 
-```mermaid
-flowchart LR
-  U["Browser / API clients"] --> LB["API Gateway / Load Balancer\nTLS, authentication, rate limits, 1 MiB limit"]
-  LB --> W["Stateless Write Service\nREST public API"]
-  LB --> Q["Stateless Read Service\nREST public API"]
-  W -. "internal service call" .-> I["gRPC / HTTP-2\ninternal contract"]
-  Q -. "internal service call" .-> I
-  W --> PGW[("PostgreSQL primary\nmetadata + small content")]
-  Q --> RC["Redis cache-aside\nTTL + negative cache"]
-  RC --> PGR[("PostgreSQL primary / standby")]
-  W --> S3["S3 object storage\ncontent over 64 KB"]
-  Q --> S3
-  CW["Cleanup worker\nexpired rows and objects"] --> PGW
-  CW --> S3
-  O["Metrics, logs, traces, alerts"] -.-> LB
-  O -.-> W
-  O -.-> Q
-  O -.-> RC
-  subgraph AZ["Three availability zones"]
-    W
-    Q
-    RC
-    PGW
-    PGR
-  end
-```
-
-### Current implementation versus target
-
-| Area | Current SIS #2 implementation | Target production version |
-|---|---|---|
-| Public entry point | Direct localhost Netty REST server | TLS API gateway/load balancer |
-| Internal protocol | gRPC adapter exists and is benchmarked | gRPC between gateway and stateless services |
-| Business logic | One shared `PasteService` | Horizontally scaled stateless services |
-| Persistence | In-memory store or PostgreSQL demo adapter | PostgreSQL primary/standby, Redis cache, S3 for large content |
-| Idempotency | Atomic in-memory or PostgreSQL record, 24-hour retention | Idempotency helper table in the write transaction |
-| Large content | Strict 1 MiB request limit; PostgreSQL demo stores content | Content above 64 KB stored in S3 |
-| Expiration | Checked during reads and cleanup calls | Dedicated cleanup worker processes expired database and S3 data |
-| Resilience | Bounded worker queues, retries, timeouts, localhost binding | Multi-AZ deployment, health checks, failover, rate limiting and observability |
-| Evidence | JUnit tests, isolated PostgreSQL test, repeated protocol benchmarks | Requires production load, failover, security and multi-AZ validation |
-
-The current implementation is therefore a working protocol and persistence demonstrator, while the target diagram is the complete deployable system design. The benchmark comparisons below apply only to the current adapters and stores; they do not measure the target architecture.
-
-## 3. Idempotency, limits, timeouts, and retries
+## 2. Browser workflow
 
 ```mermaid
 sequenceDiagram
-  participant C as Client
-  participant A as REST or gRPC adapter
-  participant P as PasteService
-  C->>C: create UUID for one logical request
-  C->>A: create + same idempotency key
-  A->>P: create(content, ttl, key)
-  P-->>A: first result
-  A--xC: response lost or timeout
-  C->>A: retry with the same key
-  A->>P: create(content, ttl, same key)
-  P-->>C: first result, no duplicate
+    participant U as Browser
+    participant A as REST server
+    participant W as WriteService
+    participant Q as ReadService
+    participant DB as Storage adapter
+
+    U->>A: GET /
+    A-->>U: HTML form
+    U->>A: POST /v1/pastes + Idempotency-Key
+    A->>W: validate and create
+    W->>DB: save snippet and idempotency record
+    DB-->>W: key and expiration
+    W-->>A: creation result
+    A-->>U: local link /p/{key}
+    U->>A: GET /p/{key}
+    A->>Q: read and check expiration
+    Q->>DB: read snippet if not cached
+    DB-->>Q: content
+    Q-->>A: snippet
+    A-->>U: rendered text
 ```
 
-- The key is sent as REST `Idempotency-Key` or gRPC `idempotency-key` metadata.
-- The same key and same request return the first result for 24 hours. The same key with different content or TTL is rejected.
-- The browser demo reuses a key when content and TTL are unchanged. Editing either starts a new logical request.
-- Client defaults are 200 ms per attempt, 2 seconds total, at most 3 retries, and full-jitter backoff between 0 and `min(500, 50 * 2^n)` ms.
-- Creates are retried only when an idempotency key is present.
-- REST and gRPC enforce a strict 1 MiB decompressed content limit and a bounded wire/request limit. Overload returns HTTP 503 or gRPC UNAVAILABLE.
+The browser uses the same idempotency key when the content and TTL are unchanged. Repeating the same logical request therefore returns the original snippet instead of creating another one. Changing the content or TTL starts a new logical request.
 
-| Situation | gRPC | REST | Retry |
-|---|---|---|---|
-| Empty text or invalid TTL | INVALID_ARGUMENT | 400 | No |
-| Content over 1 MiB | OUT_OF_RANGE | 413 | No |
-| Missing or expired snippet | NOT_FOUND | 404 | No |
-| Same key with different request | FAILED_PRECONDITION | 422 | No |
-| Temporary failure or overload | UNAVAILABLE | 503 | Yes |
-| Client deadline exceeded | DEADLINE_EXCEEDED | Client timeout | Yes |
+The client keeps the key so it can retry, but the server must keep the authoritative key-to-result mapping. In-memory mode keeps that mapping in the server process. PostgreSQL mode keeps it in the `idempotency_keys` table so retries still work after a restart and across multiple server instances. The optional Redis cache accelerates reads but never owns the idempotency mapping; PostgreSQL remains authoritative across restarts and pod changes. Redis errors fall back to the local cache and database path.
 
-## 4. Project layout
+## 3. REST API
+
+### Browser routes
+
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/` | Opens the browser form |
+| `GET` | `/p/{key}` | Opens a snippet as an HTML page |
+| `GET` | `/{key}` | Short HTML link for a snippet |
+
+Missing or expired snippets return HTTP `404`.
+
+### JSON API
+
+Create a snippet:
+
+```http
+POST /v1/pastes
+Content-Type: application/json
+Idempotency-Key: 2f5c9e6a-4f87-4f07-bb3c-8b2c4b6d9c14
+
+{"content":"hello from Pastebin","ttl_seconds":3600}
+```
+
+`ttl_seconds` is optional and defaults to 24 hours. The allowed TTL range is 600 seconds to 30 days. Idempotency keys are retained for 1 hour. A successful response is HTTP `201`:
+
+```json
+{
+  "key": "Ab12Cd34",
+  "url": "http://localhost:8080/p/Ab12Cd34",
+  "expires_at": "2026-10-31T15:30:00Z"
+}
+```
+
+Read a snippet:
+
+```http
+GET /v1/pastes/Ab12Cd34
+```
+
+The response contains `key`, `content`, `created_at`, and `expires_at`. It also includes an `ETag` and a public `Cache-Control` header. Sending the same ETag in `If-None-Match` returns HTTP `304` without the content body.
+
+### Operational endpoints
 
 ```text
-src/main/java/.../core       shared service and PostgreSQL adapter
-src/main/java/.../rest       Netty REST server and client
-src/main/java/.../grpc       hand-built Netty gRPC server and client
-src/grpc-java/main/java      generated grpc-java server/client examples
-src/main/proto               pastebin.proto contract
-src/main/resources           Flyway migrations
-src/test/java                 JUnit 5 and isolated PostgreSQL integration tests
-results                       benchmark CSV evidence
-lib                           offline runtime dependencies
+GET /healthz
+GET /readyz
+GET /metrics
 ```
 
-There are two gRPC paths: the hand-built Netty adapter is the offline benchmark path, while the Maven `grpc-java` profile generates standard stubs from the same `.proto`. The final REST comparison uses the Netty REST server so both protocol adapters use the same server framework.
+`/metrics` reports request, error, not-found, rate-limit, and cache counters. An optional per-IP limiter can be enabled with `--rate-limit-per-minute`; it is disabled by default for repeatable benchmarks.
 
-## 5. Run locally
+## 4. Reliability and safety
 
-Requirements: JDK 21. Maven is optional; IntelliJ's bundled Maven works.
+```mermaid
+flowchart TD
+    Q["REST request"] --> L{"Within size and rate limits?"}
+    L -- "No" --> E1["413 or 429"]
+    L -- "Yes" --> K{"Idempotency key exists?"}
+    K -- "Same key + same request" --> R["Replay original result"]
+    K -- "Same key + different request" --> E2["422 key reused"]
+    K -- "New key or no key" --> W["Create snippet"]
+    W --> X{"Storage available?"}
+    X -- "No" --> E3["503 unavailable"]
+    X -- "Yes" --> OK["201 created"]
+```
 
-### Browser demo with PostgreSQL
+- Request bodies are limited to 1,100,000 wire bytes and 1 MiB of decompressed snippet content.
+- Invalid content or TTL returns HTTP `400`.
+- Oversized content returns HTTP `413`.
+- A missing or expired snippet returns HTTP `404`.
+- Reusing an idempotency key with a different body or TTL returns HTTP `422`.
+- Temporary storage or queue overload returns HTTP `503` with retry guidance.
+- Idempotency records are retained for 1 hour. PostgreSQL replay checks whether the original snippet has expired; an expired result is not replayed.
+- Cleanup runs hourly, but reads always check expiration so expired snippets are never returned just because cleanup has not run yet.
+- Large PostgreSQL blob files are removed when their snippets expire. Old orphan files are also removed during cleanup.
 
-Set `POSTGRES_PASSWORD` in the IntelliJ `ServerMain` environment variables. The password is intentionally not stored in the run configuration or program arguments.
-
-Run `kz.kbtu.pastebin.ServerMain` with:
+## 5. Project structure
 
 ```text
---grpc-port 9090 --rest-port 8080 --threads 16 --postgres-url jdbc:postgresql://localhost:5432/pastebin --postgres-user postgres
+src/main/java/kz/kbtu/pastebin/
+├── core/
+│   ├── PasteService.java             shared persistence and domain rules
+│   ├── ReadService.java              read-side application facade
+│   ├── WriteService.java             write-side application facade
+│   ├── PostgresPasteService.java     optional PostgreSQL/blob adapter
+│   ├── KeyGenerator.java             random snippet keys
+│   ├── FaultInjector.java            benchmark fault simulation
+│   └── ServiceException.java         domain error mapping
+├── rest/
+│   ├── server/
+│   │   ├── NettyRestPastebinServer.java  current REST server
+│   │   └── RestPastebinServer.java       JDK REST baseline for comparison
+│   ├── client/
+│   │   └── RestPastebinClient.java       REST client for tests/benchmarks
+│   └── cache/
+│       └── SnippetCache.java             bounded REST read cache
+├── grpc/                               comparison-only gRPC adapter
+├── client/                             shared client/retry abstractions
+├── bench/                              benchmark workloads and statistics
+└── ServerMain.java                     application entry point
+
+src/main/resources/db/migration/
+├── V1__create_pastebin_tables.sql
+└── V2__split_large_content.sql
+
+src/test/java/                           JUnit and integration tests
+results/                                 benchmark evidence
+lib/                                     offline runtime dependencies
 ```
 
-Open `http://localhost:8080/`. Enter text and click **Create snippet**. The returned link opens `/p/{key}`. Missing snippets return HTTP 404.
+## 6. Run the REST application
 
-For in-memory mode, omit the PostgreSQL arguments. To run only one protocol, add `--protocol rest` or `--protocol grpc`; the default is `both`.
+Requirements: JDK 21 and PostgreSQL if database persistence is desired. Maven is optional because IntelliJ includes a bundled Maven installation.
 
-### Offline build
+### IntelliJ IDEA
+
+Use the `ServerMain` Application configuration.
+
+Program arguments:
+
+```text
+--protocol rest --rest-port 8080 --threads 16 --postgres-url jdbc:postgresql://localhost:5432/pastebin --postgres-user postgres --blob-dir data/blobs
+```
+
+Set the password only as an environment variable:
+
+```text
+POSTGRES_PASSWORD=admin
+```
+
+Run `kz.kbtu.pastebin.ServerMain`, then open:
+
+```text
+http://localhost:8080/
+```
+
+For in-memory mode, remove the PostgreSQL arguments. The application then uses `PasteService` and does not require a database.
+
+### Windows PowerShell
+
+From the directory containing `pom.xml`:
+
+```powershell
+$env:POSTGRES_PASSWORD="admin"
+
+java -cp "target\classes;lib\*" kz.kbtu.pastebin.ServerMain `
+  --protocol rest `
+  --rest-port 8080 `
+  --threads 16 `
+  --postgres-url jdbc:postgresql://localhost:5432/pastebin `
+  --postgres-user postgres `
+  --blob-dir data/blobs
+```
+
+The PostgreSQL database `pastebin` must already exist. Flyway creates and upgrades the application tables.
+
+### Shell scripts
 
 ```bash
 ./build.sh
@@ -152,63 +229,178 @@ For in-memory mode, omit the PostgreSQL arguments. To run only one protocol, add
 ./run_server.sh
 ```
 
-On Windows, the equivalent server command is:
+`run_server.sh` starts REST only. `run_all_benchmarks.sh` explicitly starts both REST and gRPC so the comparison benchmark does not depend on the REST default.
+
+For the easiest Windows run, stop any server already using ports 8080 and 9090, then execute one file:
 
 ```powershell
-java -cp 'target/classes;lib/*' kz.kbtu.pastebin.ServerMain --protocol both --grpc-port 9090 --rest-port 8080 --threads 16
+powershell -ExecutionPolicy Bypass -File .\run_benchmarks.ps1
 ```
 
-### Maven and generated grpc-java
+The script builds the project, starts REST and gRPC with PostgreSQL, runs throughput and five repeated mixed benchmarks, prints both protocol results, saves CSV files under a timestamped `results\easy-benchmark-*` directory, and stops the temporary server. Use `-InMemory` for a faster non-PostgreSQL comparison, or use `-RestPort 8180 -GrpcPort 9190` if the default ports are busy.
+
+## 7. Build and test
+
+Maven build with generated gRPC sources:
 
 ```text
 mvn -Pgrpc-java clean test
 ```
 
-The `grpc-java` profile is active by default when Maven is imported. It generates sources under `target/generated-sources/protobuf/java` and `target/generated-sources/protobuf/grpc-java`. The generated smoke main is `kz.kbtu.pastebin.grpcjava.GrpcJavaSmokeMain`.
-
-If IntelliJ does not recognize `src/grpc-java/main/java`, mark that directory as a Sources Root; do not move the files.
-
-The PostgreSQL integration test is opt-in and creates a random isolated schema:
+The normal test suite covers validation, idempotency, concurrent duplicate requests, retries, lost responses, timeouts, gzip, 1 MiB payloads, REST behavior, and Protobuf compatibility. The PostgreSQL integration test is opt-in and uses an isolated schema:
 
 ```text
 mvn -Pgrpc-java -Dpostgres.integration=true -Dpostgres.url=jdbc:postgresql://localhost:5432/postgres -Dpostgres.user=postgres -Dpostgres.password=<local-password> -Dtest=PostgresPasteServiceIntegrationTest test
 ```
 
-## 6. Tests and benchmarks
+## 8. REST versus gRPC comparison model
 
-The test suite covers 33 individual scenarios plus focused service tests and the optional PostgreSQL integration test. It covers validation, idempotency, concurrent duplicate requests, retries, lost responses, timeouts, errors, gzip, 1 MiB payloads, both protocols, and Protobuf compatibility.
+The following diagram is intentionally separate from the current REST architecture. It shows the second adapter used only to compare protocols over the same business logic and storage choices.
 
-Benchmark modes are `latency`, `bytes`, `throughput`, `mixed`, and `reliability`:
+```mermaid
+flowchart LR
+    B["Browser"] --> R["REST / JSON\ncurrent application"]
+    G["gRPC benchmark client"] --> H["gRPC / HTTP-2\ncomparison adapter"]
+    R --> S["Shared PasteService"]
+    H --> S
+    S --> D["Same PostgreSQL adapter"]
+```
+
+REST is the public and browser-facing interface. gRPC is retained so the project can measure protocol overhead under the same service logic. It is not required to run the website.
+
+Benchmark commands:
 
 ```text
 java -cp "target/classes;lib/*" kz.kbtu.pastebin.bench.Benchmark throughput --host 127.0.0.1 --grpc-port 9090 --rest-port 8080 --out results/run
 java -cp "target/classes;lib/*" kz.kbtu.pastebin.bench.Benchmark mixed --host 127.0.0.1 --grpc-port 9090 --rest-port 8080 --repeats 5 --out results/mixed-repeated
 ```
 
-The mixed workload is 80% GET 1 KB, 15% GET 64 KB, and 5% POST 1 KB. Each worker has its own client connection and deterministic random stream. Report medians, not a single best run.
+For these commands, start the server explicitly with:
 
-## 7. Final measurements
+```text
+--protocol both --grpc-port 9090 --rest-port 8080
+```
 
-The final in-memory throughput table uses five complete runs, eight workers, and the median requests per second:
+The mixed workload is 80% GET 1 KB, 15% GET 64 KB, and 5% POST 1 KB. Each worker has its own client connection and deterministic random stream. Results should be reported as medians, not as a single best run.
+
+### Existing comparison results
+
+These results compare the final Netty REST server with the hand-built Netty gRPC adapter. They are measurements of this implementation on localhost, not universal protocol constants.
 
 | Operation | gRPC median | REST median | Errors |
 |---|---:|---:|---:|
-| GET 1 KB | 29,485 | 27,076 | 0 / 0 |
-| POST 1 KB | 22,849 | 21,271 | 0 / 0 |
-| GET 64 KB | 5,822 | 9,928 | 0 / 0 |
+| GET 1 KB | 29,485 req/s | 27,076 req/s | 0 / 0 |
+| POST 1 KB | 22,849 req/s | 21,271 req/s | 0 / 0 |
+| GET 64 KB | 5,822 req/s | 9,928 req/s | 0 / 0 |
 
-The 64 KB result shows REST ahead in this implementation. Therefore the project does not claim a universal throughput winner.
+The 64 KB result shows REST ahead in this implementation. The result does not establish a universal winner; workload, runtime, persistence, TLS, and server tuning all matter.
 
-The preliminary five-run PostgreSQL mixed benchmark, including HikariCP and SQL persistence costs, measured 13,834 req/s for gRPC and 12,255 req/s for REST, with zero errors. It is not directly comparable to the in-memory table.
+Raw benchmark evidence is stored under `results/`, including repeated throughput, PostgreSQL mixed runs, and TLS runs.
 
-The TLS run used a local self-signed PKCS12 certificate with `localhost` and `127.0.0.1` SANs. It measured, in one run, 25,569/25,239 req/s for REST/gRPC 1 KB GET, 21,823/24,653 for POST, and 8,829/5,301 for 64 KB GET, all with zero errors. These are TLS measurements, not repeated confidence intervals.
+## 9. Complete benchmark history
 
-Raw evidence is in `results/repeated-throughput-summary.csv`, `results/postgres-throughput/`, `results/postgres-mixed-repeated/`, and `results/tls-throughput/`. The complete report is at `../../Pastebin_SIS2_Report.docx` relative to this project directory.
+All measurements below were collected on localhost with the client and server running on the same small machine. They compare this implementation, not universal REST or gRPC limits. Unless noted otherwise, the test used eight workers, no TLS, and no gzip.
 
-## 8. Limitations
+### Latency
 
-- Measurements use localhost and a small two-CPU machine; they do not prove the SIS #1 production p99 target.
-- PostgreSQL is a demo adapter, not the Redis/PostgreSQL/S3 production design from SIS #1.
-- TLS results are single-run evidence; the in-memory throughput table is the repeated baseline.
-- The generated grpc-java path is validated by Maven tests and has a separate smoke/benchmark path; the main historical comparison uses the hand-built Netty gRPC adapter.
-- The browser demo is REST. Browsers do not call the gRPC port directly.
+The latency benchmark used sequential requests after warm-up. It reports p50, p95, and p99; the 1 MB POST cases had only 39 samples, so their p99 was intentionally left blank.
+
+| Operation | Payload | gRPC p50 / p95 / p99 ms | REST p50 / p95 / p99 ms | Samples |
+|---|---:|---:|---:|---:|
+| GET | 100 B | 0.435 / 0.934 / 1.148 | 0.443 / 0.910 / 1.259 | 1,998 |
+| POST | 100 B | 0.315 / 0.455 / 0.567 | 0.378 / 0.627 / 0.769 | 1,998 |
+| GET | 1 KB | 0.237 / 0.316 / 0.380 | 0.254 / 0.323 / 0.383 | 1,998 |
+| POST | 1 KB | 0.217 / 0.293 / 0.356 | 0.276 / 0.366 / 0.484 | 1,998 |
+| GET | 10 KB | 0.207 / 0.269 / 0.332 | 0.272 / 0.344 / 0.402 | 1,998 |
+| POST | 10 KB | 0.223 / 0.305 / 0.369 | 0.313 / 0.463 / 0.736 | 1,998 |
+| GET | 64 KB | 0.334 / 0.486 / 0.758 | 0.529 / 0.695 / 0.918 | 600 |
+| GET | 1 MB | 3.533 / 7.340 / 25.040 | 6.309 / 22.339 / 33.242 | 150 |
+
+The result generally favors gRPC for small uncached requests. The difference is measured in fractions of a millisecond locally, so persistence, caching, compression, and network distance can dominate it.
+
+### Wire payload size
+
+The payload benchmark used a warm connection and counted application-level request and response bytes, excluding IP/TCP headers. For GET, the response includes the snippet content; for POST, the request includes it.
+
+| Operation | Payload | gRPC request / response bytes | REST request / response bytes |
+|---|---:|---:|---:|
+| GET | 100 B | 40 / 205 | 99 / 320 |
+| POST | 100 B | 174 / 110 | 333 / 205 |
+| GET | 1 KB | 40 / 1,112 | 99 / 1,233 |
+| POST | 1 KB | 1,075 / 110 | 1,246 / 205 |
+| GET | 64 KB | 40 / 64,140 | 99 / 65,093 |
+| POST | 64 KB | 64,103 / 110 | 65,106 / 205 |
+| GET | 1 MB | 42 / 1,000,761 | 99 / 1,013,854 |
+| POST | 1 MB | 1,000,723 / 113 | 1,013,867 / 206 |
+
+gRPC uses fewer framing and header bytes, especially for very small messages. For large snippets, the content itself dominates the transfer and the relative difference becomes small.
+
+### Repeated in-memory throughput
+
+The final repeated baseline used five runs. The table reports the median requests per second, with the observed minimum and maximum shown as a spread. All runs reported zero errors.
+
+| Operation | gRPC median (min-max) | REST median (min-max) |
+|---|---:|---:|
+| GET 1 KB | 29,485 (21,829-29,728) | 27,076 (24,532-27,444) |
+| POST 1 KB | 22,849 (20,553-27,395) | 21,271 (20,769-22,760) |
+| GET 64 KB | 5,822 (4,257-6,164) | 9,928 (9,007-10,977) |
+
+The 64 KB GET result favors REST in this implementation. That is why the project does not claim that gRPC is universally faster.
+
+### Mixed read-heavy workload
+
+The mixed workload was 80% GET 1 KB, 15% GET 64 KB, and 5% POST 1 KB with eight workers. The five-run in-memory medians were 24,128 req/s for gRPC and 20,034 req/s for REST, with zero errors in every run.
+
+The five-run PostgreSQL-backed median was 13,834 req/s for gRPC and 12,255 req/s for REST, also with zero errors. This result includes HikariCP, SQL operations, idempotency persistence, and PostgreSQL/blob-storage costs, so it is not directly comparable to the in-memory baseline. It is labeled preliminary because it is a local demo-persistence measurement, not a production database capacity test.
+
+### Reliability and retries
+
+The reliability benchmark ran 2,000 logical creates per mode with 15% failures before processing and 15% lost responses.
+
+| Protocol | Client mode | Succeeded | Failed | Stored | Duplicates | Mean / p99 ms |
+|---|---|---:|---:|---:|---:|---:|
+| gRPC | No retry | 1,449 | 551 | 1,711 | 0 | 0.574 / 1.537 |
+| REST | No retry | 1,410 | 590 | 1,696 | 0 | 0.710 / 1.891 |
+| gRPC | Retry with key | 1,991 | 9 | 2,000 | 0 | 1.803 / 19.410 |
+| REST | Retry with key | 1,984 | 16 | 1,998 | 0 | 1.880 / 22.059 |
+| gRPC | Retry without key | 1,984 | 16 | 2,337 | 337 | 1.671 / 21.057 |
+| REST | Retry without key | 1,984 | 16 | 2,367 | 367 | 1.859 / 22.834 |
+
+The important result is the duplicate behavior: retrying a create with the same idempotency key avoids duplicates, while retrying without a key creates them.
+
+### TLS throughput
+
+The TLS run used a local self-signed PKCS12 certificate with localhost and 127.0.0.1 SANs. It was a single run, not a repeated confidence interval.
+
+| Operation | gRPC req/s | REST req/s | gRPC p50 / p99 ms | REST p50 / p99 ms | Errors |
+|---|---:|---:|---:|---:|---:|
+| GET 1 KB | 25,239 | 25,569 | 0.268 / 0.956 | 0.294 / 0.612 | 0 / 0 |
+| POST 1 KB | 24,653 | 21,823 | 0.291 / 0.643 | 0.343 / 0.566 | 0 / 0 |
+| GET 64 KB | 5,301 | 8,829 | 1.446 / 2.865 | 0.872 / 1.930 | 0 / 0 |
+
+### Compression
+
+Gzip reduced transfer size substantially for repetitive text, but it increased latency on localhost because compression and decompression consumed CPU. In the latency run, 1 MB GET p50 was 73.436 ms for gRPC and 76.918 ms for REST with gzip, compared with 3.533 ms and 6.309 ms without gzip. Compression should therefore be evaluated with realistic network bandwidth and CPU limits rather than assumed to be universally beneficial.
+
+### Generated grpc-java
+
+The Maven profile also ran the standard generated grpc-java adapter separately from the hand-built Netty gRPC adapter. The generated-stub measurements were:
+
+| Operation | Payload | Mean ms | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|
+| GET | 1 KB | 0.855 | 0.798 | 1.199 |
+| POST | 1 KB | 0.650 | 0.618 | 0.882 |
+| GET | 64 KB | 0.708 | 0.680 | 0.919 |
+| POST | 64 KB | 0.891 | 0.810 | 1.093 |
+
+These values must not be mixed into the hand-built gRPC comparison because they use a different adapter and measurement path.
+
+## 10. Scope and limitations
+
+- The default demo is one REST process; `sis4/` adds a Kubernetes deployment/HPA template but has not yet been run against a cluster.
+- PostgreSQL is an optional demo persistence adapter. The local blob directory demonstrates the storage split but is not managed S3.
+- The local cache is bounded. Setting `REDIS_HOST` enables the Redis-backed shared cache used by the SIS #4 deployment template.
+- The server defaults to `0.0.0.0` for containers; override it with `-Dpastebin.bind=127.0.0.1` for loopback-only local runs.
+- TLS support exists for local runs, but the browser demo and standard run configuration use HTTP unless TLS options are supplied.
+- The measurements use localhost and a small machine; they do not prove the SIS #1 production p99 target.
+- The browser never needs to call the gRPC port directly.

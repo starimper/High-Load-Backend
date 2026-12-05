@@ -1,0 +1,4 @@
+NAME                       CPU(cores)   MEMORY(bytes)
+pastebin-bd6449db8-dnm44   4m           167Mi
+pastebin-bd6449db8-gnxh6   4m           156Mi
+pastebin-bd6449db8-vtjtc   4m           159Mi

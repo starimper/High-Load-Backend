@@ -1,0 +1,5 @@
+phase,protocol,workload,runs,requests_per_s_median,p50_ms_median,p95_ms_median,p99_ms_median,total_errors,comparison
+before,grpc,80% GET 1KB + 15% GET 64KB + 5% POST 1KB,5,10859,0.528,1.674,2.809,0,retained single-table snippets_legacy
+before,rest,80% GET 1KB + 15% GET 64KB + 5% POST 1KB,5,13441,0.373,1.594,2.560,0,retained single-table snippets_legacy
+after,grpc,80% GET 1KB + 15% GET 64KB + 5% POST 1KB,5,8435,0.617,1.593,2.839,0,V3 hash partitions plus V4 redundant-index removal
+after,rest,80% GET 1KB + 15% GET 64KB + 5% POST 1KB,5,13323,0.418,1.525,2.175,0,V3 hash partitions plus V4 redundant-index removal

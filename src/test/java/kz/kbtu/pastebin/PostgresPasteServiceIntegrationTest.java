@@ -34,7 +34,18 @@ class PostgresPasteServiceIntegrationTest {
                     assertTrue(replay.replayed());
                     assertEquals("postgres integration", service.get(first.key()).content());
                     assertThrows(RuntimeException.class, () -> service.create("different", 600, idempotencyKey));
-                    assertEquals(1, service.size());
+                    try (Connection app = DriverManager.getConnection(url, user, password);
+                         var expire = app.prepareStatement("UPDATE snippets SET expires_at=now()-interval '1 second' WHERE paste_key=?")) {
+                        expire.setString(1, first.key());
+                        expire.executeUpdate();
+                    }
+                    var afterExpiry = service.create("postgres integration", 600, idempotencyKey);
+                    assertNotEquals(first.key(), afterExpiry.key());
+                    assertFalse(afterExpiry.replayed());
+                    String large = "L".repeat(70_000);
+                    var largeCreated = service.create(large, 600, UUID.randomUUID().toString());
+                    assertEquals(large, service.get(largeCreated.key()).content());
+                    assertEquals(2, service.size());
                 }
             } finally {
                 statement.execute("DROP SCHEMA " + schema + " CASCADE");

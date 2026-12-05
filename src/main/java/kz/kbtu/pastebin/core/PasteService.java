@@ -21,14 +21,15 @@ import java.util.concurrent.ConcurrentHashMap;
  * The rules are the same as in SIS #1:
  * - the key is 8 random base62 characters; a collision is detected by "put if absent" (like ON CONFLICT DO NOTHING)
  * - an expired snippet looks like a missing one (NOT_FOUND)
- * - the Idempotency-Key is kept 24 hours; the same key with the same request returns the first result,
+ * - the Idempotency-Key is kept 1 hour; the same key with the same request returns the first result,
  *   the same key with a different request is rejected
  */
 public class PasteService {
     public static final int MAX_BYTES = 1_048_576;
     public static final long MIN_TTL_SECONDS = 600;
     public static final long MAX_TTL_SECONDS = 30L * 24 * 3600;
-    public static final Duration IDEMPOTENCY_RETENTION = Duration.ofHours(24);
+    public static final long DEFAULT_TTL_SECONDS = 24 * 3600;
+    public static final Duration IDEMPOTENCY_RETENTION = Duration.ofHours(1);
 
     public record Paste(String key, String content, Instant createdAt, Instant expiresAt) {}
 
@@ -83,7 +84,7 @@ public class PasteService {
                 }
             }
             if (previous.createdAt().plus(IDEMPOTENCY_RETENTION).isBefore(clock.instant())) {
-                idempotency.remove(idempotencyKey, previous); // older than 24 h: forget it and try again
+                idempotency.remove(idempotencyKey, previous); // older than 1 h: forget it and try again
                 continue;
             }
             if (!previous.fingerprint().equals(fingerprint)) {
@@ -92,6 +93,10 @@ public class PasteService {
             }
             try {
                 Created first = previous.result().join(); // waits if the first request is still running
+                if (!first.expiresAt().isAfter(clock.instant())) {
+                    idempotency.remove(idempotencyKey, previous);
+                    continue;
+                }
                 return new Created(first.key(), first.expiresAt(), true);
             } catch (CompletionException e) {
                 if (e.getCause() instanceof ServiceException se) {

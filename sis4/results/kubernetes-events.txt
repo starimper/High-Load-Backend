@@ -1,0 +1,99 @@
+LAST SEEN   TYPE      REASON                         OBJECT                             MESSAGE
+21m         Normal    Scheduled                      pod/pastebin-7776985cb5-tjf5b      Successfully assigned pastebin/pastebin-7776985cb5-tjf5b to desktop-control-plane
+21m         Normal    Scheduled                      pod/pastebin-7776985cb5-j6qj7      Successfully assigned pastebin/pastebin-7776985cb5-j6qj7 to desktop-control-plane
+21m         Normal    SuccessfulCreate               replicaset/pastebin-7776985cb5     Created pod: pastebin-7776985cb5-tjf5b
+21m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled up replica set pastebin-7776985cb5 from 0 to 2
+21m         Normal    SuccessfulCreate               replicaset/pastebin-7776985cb5     Created pod: pastebin-7776985cb5-j6qj7
+21m         Normal    Pulling                        pod/pastebin-7776985cb5-tjf5b      Pulling image "pastebin-sis4:local"
+21m         Normal    Pulling                        pod/pastebin-7776985cb5-j6qj7      Pulling image "pastebin-sis4:local"
+21m         Normal    Pulled                         pod/pastebin-7776985cb5-tjf5b      Successfully pulled image "pastebin-sis4:local" in 135ms (7.175s including waiting). Image size: 140440567 bytes.
+21m         Normal    Pulled                         pod/pastebin-7776985cb5-j6qj7      Successfully pulled image "pastebin-sis4:local" in 7.047s (7.047s including waiting). Image size: 140440567 bytes.
+21m         Normal    SuccessfulCreate               replicaset/pastebin-6b8bdf6fd      Created pod: pastebin-6b8bdf6fd-xj6qq
+21m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled up replica set pastebin-6b8bdf6fd from 0 to 1
+21m         Normal    Scheduled                      pod/pastebin-6b8bdf6fd-xj6qq       Successfully assigned pastebin/pastebin-6b8bdf6fd-xj6qq to desktop-control-plane
+19m         Normal    Created                        pod/pastebin-7776985cb5-j6qj7      Container created
+19m         Normal    Started                        pod/pastebin-7776985cb5-j6qj7      Container started
+19m         Normal    Pulled                         pod/pastebin-7776985cb5-j6qj7      Container image "pastebin-sis4:local" already present on machine and can be accessed by the pod
+19m         Warning   Unhealthy                      pod/pastebin-7776985cb5-j6qj7      Startup probe failed: Get "http://10.244.0.7:8080/healthz": dial tcp 10.244.0.7:8080: connect: connection refused
+19m         Warning   BackOff                        pod/pastebin-7776985cb5-j6qj7      Back-off restarting failed container app in pod pastebin-7776985cb5-j6qj7_pastebin(c8e1ccbc-f17e-4ae5-b221-f08c3f5f3c9e)
+19m         Normal    SuccessfulCreate               replicaset/pastebin-657d596d66     Created pod: pastebin-657d596d66-6p9vn
+19m         Normal    SuccessfulDelete               replicaset/pastebin-7776985cb5     Deleted pod: pastebin-7776985cb5-j6qj7
+19m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled down replica set pastebin-7776985cb5 from 2 to 1
+19m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled up replica set pastebin-657d596d66 from 0 to 1
+19m         Normal    Scheduled                      pod/pastebin-657d596d66-6p9vn      Successfully assigned pastebin/pastebin-657d596d66-6p9vn to desktop-control-plane
+18m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/pastebin   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+18m         Normal    Created                        pod/pastebin-7776985cb5-tjf5b      Container created
+18m         Normal    Started                        pod/pastebin-7776985cb5-tjf5b      Container started
+18m         Normal    Pulled                         pod/pastebin-7776985cb5-tjf5b      Container image "pastebin-sis4:local" already present on machine and can be accessed by the pod
+18m         Warning   Unhealthy                      pod/pastebin-7776985cb5-tjf5b      Startup probe failed: Get "http://10.244.0.8:8080/healthz": dial tcp 10.244.0.8:8080: connect: connection refused
+18m         Warning   Unhealthy                      pod/pastebin-657d596d66-6p9vn      Startup probe failed: Get "http://10.244.0.10:8080/healthz": dial tcp 10.244.0.10:8080: connect: connection refused
+18m         Warning   BackOff                        pod/pastebin-7776985cb5-tjf5b      Back-off restarting failed container app in pod pastebin-7776985cb5-tjf5b_pastebin(4511c10f-387c-4d4a-be3f-fc60d927f12d)
+18m         Normal    SuccessfulDelete               replicaset/pastebin-7776985cb5     Deleted pod: pastebin-7776985cb5-tjf5b
+18m         Normal    Scheduled                      pod/pastebin-866cb5c9b5-s9prf      Successfully assigned pastebin/pastebin-866cb5c9b5-s9prf to desktop-control-plane
+18m         Normal    Pulling                        pod/pastebin-866cb5c9b5-s9prf      Pulling image "pastebin-sis4:sis4-v2"
+18m         Normal    SuccessfulCreate               replicaset/pastebin-866cb5c9b5     Created pod: pastebin-866cb5c9b5-s9prf
+18m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled up replica set pastebin-866cb5c9b5 from 0 to 1
+18m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled down replica set pastebin-7776985cb5 from 1 to 0
+18m         Normal    Pulled                         pod/pastebin-866cb5c9b5-s9prf      Successfully pulled image "pastebin-sis4:sis4-v2" in 1.717s (1.717s including waiting). Image size: 165332006 bytes.
+18m         Normal    Pulled                         pod/pastebin-6b8bdf6fd-xj6qq       Container image "pastebin-sis4:local" already present on machine and can be accessed by the pod
+18m         Normal    Created                        pod/pastebin-6b8bdf6fd-xj6qq       Container created
+18m         Normal    Started                        pod/pastebin-6b8bdf6fd-xj6qq       Container started
+18m         Warning   Unhealthy                      pod/pastebin-6b8bdf6fd-xj6qq       Startup probe failed: Get "http://10.244.0.9:8080/healthz": dial tcp 10.244.0.9:8080: connect: connection refused
+18m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/pastebin   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+18m         Warning   BackOff                        pod/pastebin-6b8bdf6fd-xj6qq       Back-off restarting failed container app in pod pastebin-6b8bdf6fd-xj6qq_pastebin(8313e6e7-bd03-4793-b25f-75ea33a1a1a5)
+17m         Normal    Created                        pod/pastebin-657d596d66-6p9vn      Container created
+17m         Normal    Started                        pod/pastebin-657d596d66-6p9vn      Container started
+17m         Normal    Pulled                         pod/pastebin-657d596d66-6p9vn      Container image "pastebin-sis4:local" already present on machine and can be accessed by the pod
+17m         Warning   BackOff                        pod/pastebin-657d596d66-6p9vn      Back-off restarting failed container app in pod pastebin-657d596d66-6p9vn_pastebin(89e5449b-68b0-4eb2-b6ed-8795ebf7a1dc)
+17m         Normal    Created                        pod/pastebin-866cb5c9b5-s9prf      Container created
+17m         Normal    Pulled                         pod/pastebin-866cb5c9b5-s9prf      Container image "pastebin-sis4:sis4-v2" already present on machine and can be accessed by the pod
+17m         Normal    Started                        pod/pastebin-866cb5c9b5-s9prf      Container started
+17m         Warning   Unhealthy                      pod/pastebin-866cb5c9b5-s9prf      Startup probe failed: Get "http://10.244.0.11:8080/healthz": dial tcp 10.244.0.11:8080: connect: connection refused
+17m         Warning   BackOff                        pod/pastebin-866cb5c9b5-s9prf      Back-off restarting failed container app in pod pastebin-866cb5c9b5-s9prf_pastebin(00d33c68-2eda-4ec2-88c8-47f444ffb055)
+17m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled up replica set pastebin-bd6449db8 from 0 to 1
+17m         Normal    Scheduled                      pod/pastebin-bd6449db8-dnm44       Successfully assigned pastebin/pastebin-bd6449db8-dnm44 to desktop-control-plane
+17m         Normal    Pulling                        pod/pastebin-bd6449db8-dnm44       Pulling image "pastebin-sis4:sis4-v3"
+17m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled down replica set pastebin-6b8bdf6fd from 1 to 0
+17m         Normal    SuccessfulDelete               replicaset/pastebin-6b8bdf6fd      Deleted pod: pastebin-6b8bdf6fd-xj6qq
+17m         Normal    SuccessfulCreate               replicaset/pastebin-bd6449db8      Created pod: pastebin-bd6449db8-dnm44
+17m         Normal    Pulled                         pod/pastebin-bd6449db8-dnm44       Successfully pulled image "pastebin-sis4:sis4-v3" in 1.929s (1.929s including waiting). Image size: 165332074 bytes.
+17m         Normal    Created                        pod/pastebin-bd6449db8-dnm44       Container created
+17m         Normal    Started                        pod/pastebin-bd6449db8-dnm44       Container started
+17m         Warning   Unhealthy                      pod/pastebin-bd6449db8-dnm44       Startup probe failed: Get "http://10.244.0.12:8080/healthz": dial tcp 10.244.0.12:8080: connect: connection refused
+16m         Normal    Started                        pod/pastebin-bd6449db8-vtjtc       Container started
+16m         Normal    SuccessfulDelete               replicaset/pastebin-657d596d66     Deleted pod: pastebin-657d596d66-6p9vn
+16m         Normal    Scheduled                      pod/pastebin-bd6449db8-vtjtc       Successfully assigned pastebin/pastebin-bd6449db8-vtjtc to desktop-control-plane
+16m         Normal    Pulled                         pod/pastebin-bd6449db8-vtjtc       Container image "pastebin-sis4:sis4-v3" already present on machine and can be accessed by the pod
+16m         Normal    Created                        pod/pastebin-bd6449db8-vtjtc       Container created
+16m         Normal    ScalingReplicaSet              deployment/pastebin                Scaled down replica set pastebin-657d596d66 from 1 to 0
+16m         Normal    SuccessfulCreate               replicaset/pastebin-bd6449db8      Created pod: pastebin-bd6449db8-vtjtc
+16m         Warning   Unhealthy                      pod/pastebin-bd6449db8-vtjtc       Startup probe failed: Get "http://10.244.0.13:8080/healthz": dial tcp 10.244.0.13:8080: connect: connection refused
+16m         Normal    SuccessfulDelete               replicaset/pastebin-866cb5c9b5     Deleted pod: pastebin-866cb5c9b5-s9prf
+10m         Normal    SuccessfulCreate               replicaset/pastebin-bd6449db8      Created pod: pastebin-bd6449db8-gnxh6
+10m         Normal    Scheduled                      pod/pastebin-bd6449db8-gnxh6       Successfully assigned pastebin/pastebin-bd6449db8-gnxh6 to desktop-control-plane
+10m         Normal    SuccessfulRescale              horizontalpodautoscaler/pastebin   New size: 3; reason: cpu resource utilization (percentage of request) above target
+10m         Normal    Created                        pod/pastebin-bd6449db8-gnxh6       Container created
+10m         Normal    Pulled                         pod/pastebin-bd6449db8-gnxh6       Container image "pastebin-sis4:sis4-v3" already present on machine and can be accessed by the pod
+10m         Normal    Started                        pod/pastebin-bd6449db8-gnxh6       Container started
+10m         Warning   Unhealthy                      pod/pastebin-bd6449db8-gnxh6       Startup probe failed: Get "http://10.244.0.14:8080/healthz": dial tcp 10.244.0.14:8080: connect: connection refused
+9m35s       Normal    SuccessfulCreate               replicaset/pastebin-bd6449db8      Created pod: pastebin-bd6449db8-65z8l
+9m35s       Normal    Scheduled                      pod/pastebin-bd6449db8-65z8l       Successfully assigned pastebin/pastebin-bd6449db8-65z8l to desktop-control-plane
+9m35s       Normal    SuccessfulRescale              horizontalpodautoscaler/pastebin   New size: 4; reason: cpu resource utilization (percentage of request) above target
+9m34s       Normal    Started                        pod/pastebin-bd6449db8-65z8l       Container started
+9m34s       Normal    Created                        pod/pastebin-bd6449db8-65z8l       Container created
+9m34s       Normal    Pulled                         pod/pastebin-bd6449db8-65z8l       Container image "pastebin-sis4:sis4-v3" already present on machine and can be accessed by the pod
+9m30s       Warning   Unhealthy                      pod/pastebin-bd6449db8-65z8l       Startup probe failed: Get "http://10.244.0.15:8080/healthz": dial tcp 10.244.0.15:8080: connect: connection refused
+9m          Normal    Scheduled                      pod/sis4-k6                        Successfully assigned pastebin/sis4-k6 to desktop-control-plane
+8m59s       Normal    Pulling                        pod/sis4-k6                        Pulling image "grafana/k6:latest"
+8m58s       Normal    Started                        pod/sis4-k6                        Container started
+8m58s       Normal    Created                        pod/sis4-k6                        Container created
+8m58s       Normal    Pulled                         pod/sis4-k6                        Successfully pulled image "grafana/k6:latest" in 1.495s (1.495s including waiting). Image size: 36047025 bytes.
+4m19s       Normal    SuccessfulDelete               replicaset/pastebin-bd6449db8      Deleted pod: pastebin-bd6449db8-65z8l
+4m19s       Normal    ScalingReplicaSet              deployment/pastebin                (combined from similar events): Scaled down replica set pastebin-bd6449db8 from 4 to 3
+4m19s       Normal    SuccessfulRescale              horizontalpodautoscaler/pastebin   New size: 3; reason: All metrics below target
+4m19s       Normal    Killing                        pod/pastebin-bd6449db8-65z8l       Stopping container app
+42s         Normal    Scheduled                      pod/sis4-metrics-check             Successfully assigned pastebin/sis4-metrics-check to desktop-control-plane
+42s         Normal    Pulling                        pod/sis4-metrics-check             Pulling image "curlimages/curl:8.12.1"
+41s         Normal    Pulled                         pod/sis4-metrics-check             Successfully pulled image "curlimages/curl:8.12.1" in 780ms (780ms including waiting). Image size: 12434447 bytes.
+41s         Normal    Created                        pod/sis4-metrics-check             Container created
+41s         Normal    Started                        pod/sis4-metrics-check             Container started

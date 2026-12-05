@@ -1,4 +1,4 @@
-package kz.kbtu.pastebin.rest;
+package kz.kbtu.pastebin.rest.client;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

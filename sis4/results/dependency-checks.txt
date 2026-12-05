@@ -1,0 +1,12 @@
+Captured after the k6 run on 2026-12-05 (Docker Desktop local cluster).
+
+Application /metrics per pod (cumulative counters, include earlier smoke/load activity):
+10.244.0.12 {"rate_limited":0,"errors":0,"kafka_consumer_failures":0,"requests":185938,"kafka_publish_failures":0,"not_found":0,"cache_hits":176152,"cache_entries":101,"cache_misses":101}
+10.244.0.13 {"rate_limited":0,"cache_misses":0,"cache_entries":100,"cache_hits":34619,"not_found":0,"kafka_publish_failures":0,"requests":36672,"kafka_events_processed":5245,"kafka_consumer_failures":0,"errors":0}
+10.244.0.14 {"cache_misses":0,"rate_limited":0,"errors":0,"kafka_consumer_failures":0,"kafka_events_processed":9269,"requests":37639,"kafka_publish_failures":0,"not_found":0,"cache_hits":35594,"cache_entries":100}
+
+PostgreSQL 16: snippet rows = 14,514; pg_stat_activity sessions = 7, active sessions = 1 at the sample.
+Kafka 3.7.1 paste-events partition 0 end offset = 14,514; processed counter sum across current pods = 14,514.
+Redis 7.4 INFO stats: keyspace_hits = 301, keyspace_misses = 202, evicted_keys = 0, total_error_replies = 0.
+
+Metrics Server returned node and pod resource samples. These dependency and app counters are end-state/cumulative checks, not isolated per-test deltas.
